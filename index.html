@@ -217,7 +217,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.20 (20 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.21 (20 Dec 2026)</span>
   </div>
 </footer>
 
@@ -509,22 +509,22 @@ const DRINKS = [
 ];
 const choice = {americano:"Hot", latte:"Hot"};
 const BEANS = [
-  {id:"s20", name:"S20 El Salvador Washed", price:8, notes:{
-    en:["Cinnamon, tangerine, maple syrup, lemony & bittersweet","Pacamara SHG+ · Medium dark roast · Santa Ana"],
-    zh:["肉桂、橘子、枫糖、柠檬酸、甜中带微苦","帕卡马拉 · 中深焙 · 萨尔瓦多圣安娜"],
-    ja:["シナモン、みかん、メープルシロップ、レモンのような酸味、ほろ苦い甘さ","パカマラ SHG+ · 中深煎り · サンタアナ"],
-    ko:["시나몬, 귤, 메이플 시럽, 레몬 같은 산미, 달콤쌉싸름함","파카마라 SHG+ · 미디엄 다크 로스트 · 산타아나"],
-    ta:["இலவங்கப்பட்டை, ஆரஞ்சு, மேப்பிள் சிரப், எலுமிச்சைப் புளிப்பு, இனிப்பும் லேசான கசப்பும்","Pacamara SHG+ · நடுத்தர-அடர் வறுப்பு · சாண்டா அனா"]}},
   {id:"s19", name:"S19 Ethiopia Yirgacheffe Geisha Natural", price:9, notes:{
     en:["Jasmine, cherry, strawberry, lemongrass, peach, grapes","Gesha · Light roast · Yirgacheffe"],
     zh:["茉莉花香、樱桃、草莓、柠檬草、桃子、葡萄","瑰夏 · 浅焙 · 埃塞俄比亚耶加雪菲"],
     ja:["ジャスミン、チェリー、いちご、レモングラス、桃、ぶどう","ゲイシャ · 浅煎り · イルガチェフェ"],
     ko:["재스민, 체리, 딸기, 레몬그라스, 복숭아, 포도","게이샤 · 라이트 로스트 · 예가체프"],
-    ta:["மல்லிகை, செர்ரி, ஸ்ட்ராபெர்ரி, எலுமிச்சைப் புல், பீச், திராட்சை","Gesha · லேசான வறுப்பு · யிர்காசெஃபே"]}}
+    ta:["மல்லிகை, செர்ரி, ஸ்ட்ராபெர்ரி, எலுமிச்சைப் புல், பீச், திராட்சை","Gesha · லேசான வறுப்பு · யிர்காசெஃபே"]}},
+  {id:"s20", name:"S20 El Salvador Washed", price:8, notes:{
+    en:["Cinnamon, tangerine, maple syrup, lemony & bittersweet","Pacamara SHG+ · Medium dark roast · Santa Ana"],
+    zh:["肉桂、橘子、枫糖、柠檬酸、甜中带微苦","帕卡马拉 · 中深焙 · 萨尔瓦多圣安娜"],
+    ja:["シナモン、みかん、メープルシロップ、レモンのような酸味、ほろ苦い甘さ","パカマラ SHG+ · 中深煎り · サンタアナ"],
+    ko:["시나몬, 귤, 메이플 시럽, 레몬 같은 산미, 달콤쌉싸름함","파카마라 SHG+ · 미디엄 다크 로스트 · 산타아나"],
+    ta:["இலவங்கப்பட்டை, ஆரஞ்சு, மேப்பிள் சிரப், எலுமிச்சைப் புளிப்பு, இனிப்பும் லேசான கசப்பும்","Pacamara SHG+ · நடுத்தர-அடர் வறுப்பு · சாண்டா அனா"]}}
 ];
 const bNotes = x => x.notes[lang] || x.notes.en;
 const openNotes = new Set();
-let bean = "s20";
+let bean = "s19";
 let cart = [];
 let how = "Self collect";
 const $ = id => document.getElementById(id);
