@@ -1,2 +1,3 @@
-# cafe59
-Cafe 59 ordering page
+# Cafe 59
+
+Ordering page for Cafe 59, a home cafe at Blk 59 Normanton.

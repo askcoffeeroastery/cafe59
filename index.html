@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cafe 59 orders</title>
+<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot or iced coffees (filter coffee is coming soon), adjust quantities, choose self collection or a $0.50 delivery to a meeting point, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#1a110c);--card:light-dark(#fff,#261912);--ink:light-dark(#2a1a12,#f6ece2);--soft:light-dark(#7a6253,#c4ab99);--brew:#3b2418;--foam:#f3e3cf;--red:#e0442b;--line:light-dark(#eadccd,#3d2a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--brew);color:var(--foam);position:relative}
+.langbtn{position:absolute;top:12px;right:max(5vw,16px);z-index:1;font:800 15px Nunito,sans-serif;min-height:44px;min-width:64px;padding:0 14px;border-radius:99px;border:2px solid var(--foam);background:transparent;color:var(--foam);cursor:pointer}
+.langbtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.langbtn option{color:#2a1a12;background:#fff}
+select.langbtn{width:auto;padding:0 10px}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+h1,h2,h3{font-family:"Gochi Hand",cursive;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,64px)}
+h1 b{color:var(--red);font-weight:400}
+header p{margin:4px 0 0;color:#d8c2ac}
+header .wrap>div{flex:1 1 300px}
+.hero{margin-left:auto;flex:0 1 420px;width:100%;aspect-ratio:1000/703;object-fit:cover;border-radius:20px;border:4px solid var(--foam);transform:rotate(2deg)}
+@media(max-width:700px){.hero{margin:8px 0 0;flex-basis:100%;transform:none}}
+header svg{width:84px;height:84px;flex:none}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:36px;margin-bottom:14px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.drink{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.drink .top{display:flex;gap:14px;align-items:center}
+.drink svg{width:72px;height:72px;flex:none}
+.drink h3{font-size:34px}
+.drink small{color:var(--soft);display:block;font-size:14px}
+.temp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.temp button{font:inherit;font-weight:800;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;min-height:44px;cursor:pointer;padding:6px}
+.temp button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.temp span{display:block;font-weight:600;font-size:14px}
+.add{font:inherit;font-weight:800;background:var(--red);color:#fff;border:0;border-radius:12px;min-height:48px;cursor:pointer;font-size:17px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+aside{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:16px}
+@media(max-width:860px){aside{position:static}}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line .n{font-weight:800}
+.line .p{font-weight:800;text-align:right}
+.qty{display:flex;gap:8px;align-items:center;grid-column:1/-1}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 20px Nunito,sans-serif;cursor:pointer}
+.qty b{min-width:24px;text-align:center}
+.empty{color:var(--soft);padding:12px 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0;font-weight:800}
+.total strong{font-family:"Gochi Hand",cursive;font-size:40px;font-weight:400;color:var(--red)}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,textarea,select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.how button{font:inherit;font-weight:800;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.how button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.go{width:100%;margin-top:16px}
+.insta .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.insta h2{margin-bottom:4px}
+.insta p{margin:0}
+.insta a{flex:none}
+.soon{border-style:dashed}
+.badge{margin:auto 0 0;text-align:center;font:400 28px "Gochi Hand",cursive;color:var(--red);border:2px dashed var(--red);border-radius:12px;padding:4px}
+#logo{cursor:pointer}
+.sfig{position:relative;margin-top:12px;border-radius:14px;overflow:hidden}
+.sfig img{display:block;width:100%}
+.sfig svg{position:absolute;inset:0;width:100%;height:100%}
+.slab{position:absolute;right:6%;top:6%;background:#e0442b;color:#fff;font:400 26px "Gochi Hand",cursive;padding:0 12px;border-radius:10px}
+.hoursnote{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;font-size:15px}
+#status2{display:block;color:var(--red)}
+.hours{font-weight:600}
+#status{display:inline-block;background:rgba(255,255,255,.15);padding:0 10px;border-radius:99px}
+#status.open{background:var(--red);color:#fff}
+.story{background:var(--red);color:#fff}
+.story h2{font-size:clamp(36px,5vw,48px)}
+.story .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 32px;font-size:17px}
+.story p{margin:0 0 8px;max-width:62ch}
+.beans{margin-top:20px;padding-top:20px;border-top:2px dashed rgba(255,255,255,.5);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.beans h3{font-size:30px;flex-basis:100%}
+.beans p{flex:1 1 320px;margin:0}
+.beans .ghost{color:#fff;border-color:#fff;padding:0 18px;flex:none}
+.tips{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:380px){.tips{grid-template-columns:1fr 1fr}}
+.warn{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:15px;text-align:left}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.shotbox{display:grid;place-items:center;gap:8px;min-height:64px;margin:12px 0 0;padding:12px;border:2px dashed var(--red);border-radius:14px;cursor:pointer;font-weight:800;color:var(--red)}
+.shotbox img{max-height:140px;max-width:100%;border-radius:8px}
+.shotbox{position:relative}.shotbox:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+#paid:disabled{opacity:.45;cursor:not-allowed}
+.spots{display:grid;gap:8px}
+.spots button{font:inherit;font-weight:700;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left;padding:8px 12px}
+.spots button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.pick{background:var(--bg);border:2px dashed var(--red);border-radius:12px;padding:10px 12px;margin:10px 0 0}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin:6px 0 0}
+dialog{border:0;border-radius:22px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,10,5,.6)}
+.pay{padding:24px;text-align:center}
+.pay h2{margin:0}
+.code{display:inline-block;font:800 30px Nunito,sans-serif;letter-spacing:.04em;background:var(--brew);color:var(--foam);padding:6px 18px;border-radius:12px;margin:8px 0}
+.qr{width:240px;height:240px;margin:12px auto;border:3px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:var(--soft);padding:8px;overflow:hidden;background:#fff}
+.qr img{width:100%;height:100%;object-fit:contain}
+.pay ol{text-align:left;padding-left:22px;margin:12px 0}
+.pay .amt{font-family:"Gochi Hand",cursive;font-size:44px;color:var(--red);line-height:1}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row>*{flex:1 1 160px}
+.ghost{font:inherit;font-weight:800;min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:grid;place-items:center}
+footer{background:var(--brew);color:#d8c2ac;font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+<header class="band">
+  <select id="lang" class="langbtn" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ta">தமிழ்</option></select>
+  <div class="wrap">
+    <svg viewBox="0 0 84 84" aria-hidden="true" id="logo"><circle cx="42" cy="42" r="40" fill="#e0442b"/><path d="M22 36h34l-4 26a6 6 0 0 1-6 5H32a6 6 0 0 1-6-5z" fill="#f3e3cf"/><path d="M56 40h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#f3e3cf" stroke-width="4"/><path d="M33 20c-3 4 3 6 0 10M42 18c-3 4 3 6 0 10M51 20c-3 4 3 6 0 10" fill="none" stroke="#f3e3cf" stroke-width="3" stroke-linecap="round"/><text x="39" y="56" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="18" fill="#3b2418">59</text></svg>
+    <div>
+      <h1>Cafe <b>59</b></h1>
+      <p data-i18n="tag">Normanton home cafe · hot or iced, made fresh to order</p>
+      <p class="hours"><span data-i18n="hours">Open 8:30am to 12pm</span> · <b id="status"></b></p>
+    </div>
+    <img class="hero" id="hero" src="team.jpg" alt="The two Cafe 59 baristas in their home coffee corner">
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section>
+      <h2 data-i18n="pick">Pick your drink</h2>
+      <div class="menu" id="menu"></div>
+    </section>
+    <aside>
+      <h2 data-i18n="yourOrder">Your order</h2>
+      <p class="hoursnote"><span data-i18n="hoursNote">Please check our opening hours before ordering: <b>8:30am to 12pm</b>. Ordering outside these hours? Pick a pre-order time below.</span> <b id="status2"></b></p>
+      <div id="lines"></div>
+      <div class="line" id="feeLine" hidden><span class="n" data-i18n="delivery">Delivery</span><span class="p">$0.50</span></div>
+      <div class="line" id="tipLine" hidden><span class="n" data-i18n="tipLine">Tip for the baristas</span><span class="p" id="tipAmt">$0.00</span></div>
+      <div class="total"><span data-i18n="total">Total</span><strong id="total">$0.00</strong></div>
+      <form id="f" novalidate>
+        <label for="name" data-i18n="lName">Your name</label>
+        <input id="name" autocomplete="name" placeholder="e.g. Auntie Mei" data-i18n-ph="phName">
+        <label data-i18n="lHow">Self collect or deliver?</label>
+        <div class="how" id="how">
+          <button type="button" data-v="Self collect" aria-pressed="true" data-i18n="bCollect">Self collect</button>
+          <button type="button" data-v="Deliver" aria-pressed="false" data-i18n="bDeliver">Deliver +$0.50</button>
+        </div>
+        <p id="pickBox" class="pick" data-i18n="pickBox">Collect at <b>Blk 59, outside the B1 lobby, by the bench</b>. We'll wait there for 5 minutes at your chosen time. If you're not there yet, we'll leave your coffee on the bench with your name on it.</p>
+        <div id="addrBox" hidden>
+          <p class="pick" data-i18n="addrNote">Delivery costs <b>$0.50</b>. We bring your drinks to Blk 59 outside the B1 lobby, by the bench, about <b>15 minutes</b> after you order, or at the time you pre-order.</p>
+          <label data-i18n="lMeet">Meeting point</label>
+          <div class="spots" id="spots" role="group" aria-label="Delivery meeting point"></div>
+        </div>
+        <label data-i18n="lTip">Tip the baristas? (optional)</label>
+        <div class="how tips" id="tips">
+          <button type="button" data-t="0" aria-pressed="true" data-i18n="noTip">No tip</button>
+          <button type="button" data-t="0.5" aria-pressed="false">$0.50</button>
+          <button type="button" data-t="1" aria-pressed="false">$1</button>
+          <button type="button" data-t="2" aria-pressed="false">$2</button>
+        </div>
+        <label for="when" data-i18n="lWhen">When do you want it?</label>
+        <select id="when"></select>
+        <label for="note" data-i18n="lNote">Note (optional)</label>
+        <textarea id="note" rows="2" placeholder="Less sweet, extra ice…" data-i18n-ph="phNote"></textarea>
+        <p class="warn" data-i18n="warn1"><b>Just so you know:</b> we start making your drinks once we've received your payment screenshot and can see the payment come in. Thanks for understanding!</p>
+        <p class="err" id="err" role="alert"></p>
+        <button class="add go" id="go" data-i18n="go" type="submit" disabled>Place order &amp; pay</button>
+      </form>
+    </aside>
+  </div>
+</main>
+
+<section class="band story">
+  <div class="wrap">
+    <h2 data-i18n="story">Our story</h2>
+    <div class="cols">
+      <p data-i18n="story1">Cafe 59 is a little home cafe run by two young baristas. We wanted to earn our own pocket money, so instead of just asking for it, we started a side hustle doing something we love: making coffee.</p>
+      <p data-i18n="story2">We planned everything ourselves, from the menu and prices to the recipes. Every drink starts with 18 grams of freshly ground beans pulled as an espresso, then we add hot water, milk or chocolate. Every order you place (and every tip!) helps us keep the cafe going. Thank you for supporting us!</p>
+    </div>
+    <div class="beans">
+      <h3 data-i18n="beansH">Our beans and machine</h3>
+      <p data-i18n="beansP">Our coffee machine and coffee beans come from <b>ASK Coffee Roastery</b>. Love the taste and want some for home? Contact CY on <b>+65 9768 5448</b>.</p>
+      <a class="ghost" href="https://wa.me/6597685448" data-i18n="beansBtn">Message CY on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="band insta">
+  <div class="wrap">
+    <div>
+      <h2 data-i18n="igH">Follow us on Instagram</h2>
+      <p data-i18n="igP">New drinks, behind-the-scenes and opening news: <b>@cafe59normanton</b></p>
+    </div>
+    <a class="add ghost" href="https://www.instagram.com/cafe59normanton/" data-i18n="igBtn" target="_blank" rel="noopener" style="background:var(--red);color:#fff;border:0;padding:0 22px">Open Instagram</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.16 (13 Dec 2026)</span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="pay">
+    <h2 id="dt">Pay to confirm</h2>
+    <p style="margin:6px 0 0" data-i18n="orderNo">Your order number</p>
+    <div class="code" id="code">C59-000</div>
+    <div class="amt" id="amt">$0.00</div>
+    <div id="stepPay">
+      <div class="qr" id="qr"></div>
+      <ol>
+        <li data-i18n="pay1">Open your banking app and scan the PayNow QR.</li>
+        <li data-i18n="pay2">Type in <b id="amt2">$0.00</b> as the amount.</li>
+        <li data-i18n="pay3">Put <b id="code2">C59-000</b> in the reference.</li>
+        <li data-i18n="pay4">Take a screenshot of your payment and add it below.</li>
+      </ol>
+      <label for="shot" class="shotbox" id="shotLabel">
+        <img id="shotImg" alt="Your payment screenshot" hidden>
+        <span id="shotTxt">Add payment screenshot</span>
+        <input type="file" id="shot" accept="image/*" class="vh">
+      </label>
+      <p class="warn" data-i18n="warn2">Please add your payment screenshot so we can start brewing. Thank you!</p>
+      <div class="row">
+        <button class="add" id="paid" data-i18n="paid" type="button" disabled>I've paid</button>
+        <button class="ghost" id="cancel" data-i18n="back" type="button">Back</button>
+      </div>
+    </div>
+    <div id="stepSend" hidden>
+      <ol>
+        <li data-i18n="send1">Tap <b>Send order</b>, then send your payment screenshot to us in the same WhatsApp chat (8972 1678) so we can get started.</li>
+        <li data-i18n="send2">We start brewing as soon as we see <b id="code3">C59-000</b> in our account.</li>
+        <li id="whenStep"></li>
+        <li id="dropStep" hidden></li>
+        <li id="pickStep" data-i18n="pickStep">Come to <b>Blk 59, outside the B1 lobby, by the bench</b>. We wait 5 minutes, then leave your coffee on the bench with your name on it.</li>
+      </ol>
+      <div class="row">
+        <a class="add ghost" id="wa" data-i18n="sendBtn" href="#" target="_blank" rel="noopener" style="background:var(--red);color:#fff;border:0">Send order</a>
+        <button class="ghost" id="copy" data-i18n="copy" type="button">Copy order</button>
+      </div>
+      <div class="row"><button class="ghost" id="done" data-i18n="newOrder" type="button">New order</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="secret" aria-labelledby="st">
+  <div class="pay">
+    <h2 id="st" data-i18n="sH">You found the secret!</h2>
+    <div class="sfig">
+      <img src="slacker.jpg" alt="A Cafe 59 team member on a phone break">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M78 14 C70 24 58 22 46 20" fill="none" stroke="#e0442b" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M46 20 l6 -5 M46 20 l7 3" fill="none" stroke="#e0442b" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <span class="slab" data-i18n="slacker">Slacker</span>
+    </div>
+    <p style="margin:10px 0 0" data-i18n="sCap">Our slacker, on a very important phone break.</p>
+    <div class="sfig">
+      <img src="sahur.gif" alt="An animated cartoon wooden log character">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 12 C26 22 34 24 44 24" fill="none" stroke="#e0442b" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M44 24 l-6 -5 M44 24 l-7 4" fill="none" stroke="#e0442b" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <span class="slab" style="left:4%;right:auto" data-i18n="alsoHim">Also him</span>
+    </div>
+    <div class="row">
+      <a class="add ghost" href="https://share.google data-i18n="sLink"/GXsq0rODsYtKbdwH0" target="_blank" rel="noopener" style="background:var(--red);color:#fff;border:0">Secret link</a>
+      <button class="ghost" id="sclose" data-i18n="close" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+// ---- Cafe settings: fill these in ----
+const PAYNOW_QR = "paynow-qr.jpg";   // the cafe PayNow QR picture
+const WHATSAPP = "6589721678";    // cafe phone with country code, digits only, e.g. 6591234567
+
+const L10N = {
+zh:{
+ tag:"Normanton 家庭咖啡馆 · 热饮或冰饮，现点现做",
+ hours:"营业时间 早上8:30至中午12点",
+ pick:"选择你的饮品", yourOrder:"你的订单",
+ hoursNote:"下单前请查看营业时间：<b>早上8:30至中午12点</b>。营业时间以外下单？请在下方选择预订时间。",
+ delivery:"送餐费", tipLine:"给咖啡师的小费", total:"总计",
+ lName:"你的名字", phName:"例如：Auntie Mei",
+ lHow:"自取还是送餐？", bCollect:"自取", bDeliver:"送餐 +$0.50",
+ pickBox:"取餐地点：<b>59座，B1大厅外，长椅旁</b>。我们会在你选择的时间等候5分钟。如果你还没到，我们会把咖啡放在长椅上，并写上你的名字。",
+ addrNote:"送餐费 <b>$0.50</b>。我们会在你下单后大约 <b>15分钟</b>，或在你预订的时间，把饮品送到59座B1大厅外的长椅旁。",
+ lMeet:"见面地点", lTip:"给咖啡师小费？（可选）", noTip:"不用了",
+ lWhen:"你想什么时候拿到？", lNote:"备注（可选）", phNote:"少甜、多冰……",
+ warn1:"<b>温馨提示：</b>我们收到你的付款截图并确认款项到账后，才会开始制作饮品。谢谢理解！",
+ go:"下单并付款",
+ story:"我们的故事",
+ story1:"Cafe 59 是由两位小咖啡师经营的家庭咖啡馆。我们想自己赚零用钱，所以没有伸手要，而是做起了自己喜欢的副业：做咖啡。",
+ story2:"从菜单、价格到配方，一切都是我们自己规划的。每杯饮品都从18克现磨咖啡豆萃取的浓缩咖啡开始，再加入热水、牛奶或巧克力。你的每一笔订单（和每一份小费！）都在帮助我们继续经营下去。谢谢你的支持！",
+ beansH:"我们的咖啡豆和咖啡机",
+ beansP:"我们的咖啡机和咖啡豆来自 <b>ASK Coffee Roastery</b>。喜欢这个味道，想买一些回家？请联系 CY：<b>+65 9768 5448</b>。",
+ beansBtn:"WhatsApp 联系 CY",
+ igH:"在 Instagram 关注我们", igP:"新饮品、幕后花絮和营业消息：<b>@cafe59normanton</b>", igBtn:"打开 Instagram",
+ foot1:"Cafe 59 · 由两位小咖啡师在家经营", foot2:"接受 PayNow 付款",
+ orderNo:"你的订单号",
+ pay1:"打开银行应用，扫描 PayNow 二维码。",
+ pay2:'输入金额 <b id="amt2">$0.00</b>。',
+ pay3:'在备注（reference）中填写 <b id="code2">C59-000</b>。',
+ pay4:"截图你的付款记录，并在下方上传。",
+ warn2:"请上传付款截图，我们就可以开始制作了。谢谢！",
+ paid:"我已付款", back:"返回",
+ send1:"点击 <b>发送订单</b>，然后在同一个 WhatsApp 对话里把付款截图发给我们（8972 1678），我们就能开始了。",
+ send2:'我们在账户里看到 <b id="code3">C59-000</b> 后，就会马上开始制作。',
+ pickStep:"请到 <b>59座，B1大厅外，长椅旁</b>。我们等候5分钟后，会把咖啡放在长椅上，并写上你的名字。",
+ sendBtn:"发送订单", copy:"复制订单", newOrder:"新订单",
+ sH:"你发现了秘密！", slacker:"偷懒王", sCap:"我们的偷懒王，正在进行非常重要的手机休息。", alsoHim:"也是他", sLink:"秘密链接", close:"关闭",
+ hot:"热", iced:"冰", add:(t,n)=>`加入${t}${n}`, empty:"还没有饮品。点一下饮品就能加入。", less:"减一杯", more:"加一杯",
+ soon:"即将推出", filterName:"手冲咖啡", filterDesc:"每一杯都专门现磨咖啡豆，再慢慢手工冲泡。",
+ asap:"尽快（大约15分钟）", pre:(w,t)=>`预订：${w} ${t}`, today:"今天", tomorrow:"明天", ready:t=>`尽快，大约 ${t} 好`,
+ errName:"请告诉我们你的名字。", errSpot:"请选择见面地点。",
+ payH:"付款确认订单", thanks:"谢谢你！", shotAdd:"上传付款截图", shotAdded:"已上传截图 · 点击更换",
+ meet:s=>`我们会在${s}和你见面。`, when:"时间", copied:"已复制！", copyFail:"无法复制",
+ open:"营业中", opens:"早上8:30开门 · 可以预订", closed:"已打烊 · 可预订明天", now:"现在：", qrSoon:"PayNow 二维码即将提供",
+ spot:"59座 B1大厅外，长椅旁",
+ americano:["美式咖啡","浓缩咖啡加水，顺滑浓郁"], latte:["拿铁","浓缩咖啡加上大量香滑牛奶"], mocha:["摩卡","巧克力酱、浓缩咖啡和蒸奶"]
+},
+ja:{
+ tag:"Normanton のおうちカフェ · ホットもアイスも、注文を受けてから作ります",
+ hours:"営業時間 午前8:30〜正午12時",
+ pick:"ドリンクを選ぶ", yourOrder:"ご注文",
+ hoursNote:"ご注文の前に営業時間をご確認ください：<b>午前8:30〜正午12時</b>。営業時間外のご注文は、下で予約時間を選んでください。",
+ delivery:"配達料", tipLine:"バリスタへのチップ", total:"合計",
+ lName:"お名前", phName:"例：Auntie Mei",
+ lHow:"受け取り方法は？", bCollect:"自分で受け取る", bDeliver:"配達 +$0.50",
+ pickBox:"受け取り場所：<b>59棟、B1ロビーの外、ベンチのそば</b>。お選びの時間に5分間お待ちします。まだいらっしゃらない場合は、お名前を書いてベンチに置いておきます。",
+ addrNote:"配達料は <b>$0.50</b> です。ご注文から約 <b>15分後</b>、または予約した時間に、59棟B1ロビーの外のベンチまでお届けします。",
+ lMeet:"待ち合わせ場所", lTip:"バリスタにチップを？（任意）", noTip:"なし",
+ lWhen:"いつ受け取りますか？", lNote:"メモ（任意）", phNote:"甘さ控えめ、氷多め…",
+ warn1:"<b>お知らせ：</b>お支払いのスクリーンショットを受け取り、入金を確認してからドリンクを作り始めます。ご理解ありがとうございます！",
+ go:"注文してお支払い",
+ story:"私たちのストーリー",
+ story1:"Cafe 59 は、2人の若いバリスタが営む小さなおうちカフェです。お小遣いを自分で稼ぎたくて、ただお願いするのではなく、大好きなコーヒー作りで副業を始めました。",
+ story2:"メニューも値段もレシピも、全部自分たちで考えました。どのドリンクも挽きたての豆18グラムで淹れるエスプレッソから始まり、お湯、ミルク、チョコレートを加えます。ご注文（とチップ！）のひとつひとつが、カフェを続ける力になります。応援ありがとうございます！",
+ beansH:"コーヒー豆とマシン",
+ beansP:"コーヒーマシンとコーヒー豆は <b>ASK Coffee Roastery</b> のものです。この味が気に入って、おうち用に欲しい方は CY までご連絡ください：<b>+65 9768 5448</b>。",
+ beansBtn:"WhatsApp で CY に連絡",
+ igH:"Instagram をフォローしてね", igP:"新しいドリンク、舞台裏、営業のお知らせ：<b>@cafe59normanton</b>", igBtn:"Instagram を開く",
+ foot1:"Cafe 59 · 2人の若いバリスタがおうちで営業", foot2:"PayNow でお支払いできます",
+ orderNo:"注文番号",
+ pay1:"銀行アプリを開いて、PayNow の QR コードを読み取ってください。",
+ pay2:'金額に <b id="amt2">$0.00</b> を入力してください。',
+ pay3:'参照欄（reference）に <b id="code2">C59-000</b> を入力してください。',
+ pay4:"お支払い画面のスクリーンショットを撮って、下に追加してください。",
+ warn2:"お支払いのスクリーンショットを追加してください。すぐに作り始めます。ありがとうございます！",
+ paid:"支払いました", back:"戻る",
+ send1:"<b>注文を送る</b> をタップして、同じ WhatsApp のチャット（8972 1678）でお支払いのスクリーンショットを送ってください。",
+ send2:'口座で <b id="code3">C59-000</b> を確認したら、すぐに作り始めます。',
+ pickStep:"<b>59棟、B1ロビーの外、ベンチのそば</b> に来てください。5分間お待ちした後、お名前を書いてベンチに置いておきます。",
+ sendBtn:"注文を送る", copy:"注文をコピー", newOrder:"新しい注文",
+ sH:"秘密を見つけたね！", slacker:"サボり屋", sCap:"うちのサボり屋、とっても大事なスマホ休憩中。", alsoHim:"これも彼", sLink:"秘密のリンク", close:"閉じる",
+ hot:"ホット", iced:"アイス", add:(t,n)=>`${t}${n}を追加`, empty:"まだ何もありません。ドリンクをタップして追加してください。", less:"1つ減らす", more:"1つ増やす",
+ soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"一杯ごとに豆を挽いて、手でゆっくり淹れます。",
+ asap:"できるだけ早く（約15分）", pre:(w,t)=>`予約：${w} ${t}`, today:"今日", tomorrow:"明日", ready:t=>`できるだけ早く、${t}ごろ完成`,
+ errName:"お名前を入力してください。", errSpot:"待ち合わせ場所を選んでください。",
+ payH:"お支払いで注文確定", thanks:"ありがとうございます！", shotAdd:"スクリーンショットを追加", shotAdded:"追加しました · タップで変更",
+ meet:s=>`${s}でお会いしましょう。`, when:"時間", copied:"コピーしました！", copyFail:"コピーできませんでした",
+ open:"営業中", opens:"午前8:30開店 · 予約受付中", closed:"本日は終了 · 明日の予約受付中", now:"ただいま：", qrSoon:"PayNow QR は準備中です",
+ spot:"59棟 B1ロビーの外、ベンチのそば",
+ americano:["アメリカーノ","エスプレッソをお湯で割った、なめらかで力強い一杯"], latte:["ラテ","エスプレッソにクリーミーなミルクをたっぷり"], mocha:["モカ","チョコレートソース、エスプレッソ、スチームミルク"]
+},
+ko:{
+ tag:"Normanton 홈카페 · 따뜻하게 또는 아이스로, 주문 즉시 만들어요",
+ hours:"영업시간 오전 8:30 ~ 낮 12시",
+ pick:"음료를 골라 주세요", yourOrder:"주문 내역",
+ hoursNote:"주문 전에 영업시간을 확인해 주세요: <b>오전 8:30 ~ 낮 12시</b>. 영업시간 외에 주문하시나요? 아래에서 예약 시간을 골라 주세요.",
+ delivery:"배달비", tipLine:"바리스타 팁", total:"합계",
+ lName:"이름", phName:"예: Auntie Mei",
+ lHow:"직접 픽업 또는 배달?", bCollect:"직접 픽업", bDeliver:"배달 +$0.50",
+ pickBox:"픽업 장소: <b>59동, B1 로비 밖, 벤치 옆</b>. 고르신 시간에 5분 동안 기다려요. 아직 안 오셨으면 이름을 써서 벤치 위에 커피를 놓아 둘게요.",
+ addrNote:"배달비는 <b>$0.50</b>이에요. 주문 후 약 <b>15분</b> 뒤, 또는 예약하신 시간에 59동 B1 로비 밖 벤치 옆으로 가져다드려요.",
+ lMeet:"만나는 장소", lTip:"바리스타에게 팁을 주시겠어요? (선택)", noTip:"팁 없음",
+ lWhen:"언제 받으시겠어요?", lNote:"메모 (선택)", phNote:"덜 달게, 얼음 많이…",
+ warn1:"<b>참고해 주세요:</b> 결제 스크린샷을 받고 입금을 확인한 뒤에 음료를 만들기 시작해요. 양해해 주셔서 감사해요!",
+ go:"주문하고 결제하기",
+ story:"우리 이야기",
+ story1:"Cafe 59는 어린 바리스타 두 명이 운영하는 작은 홈카페예요. 용돈을 직접 벌고 싶어서, 그냥 달라고 하는 대신 좋아하는 일인 커피 만들기로 부업을 시작했어요.",
+ story2:"메뉴, 가격, 레시피까지 모두 직접 계획했어요. 모든 음료는 갓 간 원두 18그램으로 뽑은 에스프레소로 시작해서, 뜨거운 물이나 우유, 초콜릿을 더해요. 주문 하나하나(그리고 팁 하나하나!)가 카페를 계속 운영하는 데 큰 힘이 돼요. 응원해 주셔서 감사해요!",
+ beansH:"우리 원두와 머신",
+ beansP:"커피 머신과 원두는 <b>ASK Coffee Roastery</b> 제품이에요. 맛이 마음에 들어서 집에서도 드시고 싶다면 CY에게 연락해 주세요: <b>+65 9768 5448</b>.",
+ beansBtn:"WhatsApp으로 CY에게 연락",
+ igH:"인스타그램을 팔로우해 주세요", igP:"새 음료, 비하인드, 영업 소식: <b>@cafe59normanton</b>", igBtn:"인스타그램 열기",
+ foot1:"Cafe 59 · 어린 바리스타 두 명이 집에서 운영해요", foot2:"PayNow 결제 가능",
+ orderNo:"주문 번호",
+ pay1:"은행 앱을 열고 PayNow QR 코드를 스캔하세요.",
+ pay2:'금액에 <b id="amt2">$0.00</b>을 입력하세요.',
+ pay3:'참조(reference)란에 <b id="code2">C59-000</b>을 입력하세요.',
+ pay4:"결제 화면을 스크린샷으로 찍어서 아래에 추가하세요.",
+ warn2:"결제 스크린샷을 추가해 주시면 바로 만들기 시작할게요. 감사해요!",
+ paid:"결제했어요", back:"뒤로",
+ send1:"<b>주문 보내기</b>를 누른 다음, 같은 WhatsApp 채팅(8972 1678)으로 결제 스크린샷을 보내 주세요.",
+ send2:'계좌에서 <b id="code3">C59-000</b>이 확인되면 바로 만들기 시작해요.',
+ pickStep:"<b>59동, B1 로비 밖, 벤치 옆</b>으로 와 주세요. 5분 동안 기다린 뒤, 이름을 써서 벤치 위에 커피를 놓아 둘게요.",
+ sendBtn:"주문 보내기", copy:"주문 복사", newOrder:"새 주문",
+ sH:"비밀을 찾았어요!", slacker:"게으름뱅이", sCap:"우리 게으름뱅이, 아주 중요한 폰 휴식 중이에요.", alsoHim:"이것도 그 사람", sLink:"비밀 링크", close:"닫기",
+ hot:"따뜻한", iced:"아이스", add:(t,n)=>`${t} ${n} 추가`, empty:"아직 아무것도 없어요. 음료를 눌러서 추가하세요.", less:"하나 빼기", more:"하나 더",
+ soon:"곧 출시", filterName:"필터 커피", filterDesc:"한 잔마다 원두를 따로 갈아서, 손으로 천천히 내려요.",
+ asap:"최대한 빨리 (약 15분)", pre:(w,t)=>`예약: ${w} ${t}`, today:"오늘", tomorrow:"내일", ready:t=>`최대한 빨리, ${t}쯤 준비 완료`,
+ errName:"이름을 알려 주세요.", errSpot:"만나는 장소를 골라 주세요.",
+ payH:"결제하고 주문 확정", thanks:"감사합니다!", shotAdd:"결제 스크린샷 추가", shotAdded:"추가 완료 · 눌러서 변경",
+ meet:s=>`${s}에서 만나요.`, when:"시간", copied:"복사했어요!", copyFail:"복사하지 못했어요",
+ open:"영업 중", opens:"오전 8:30 오픈 · 예약 가능", closed:"영업 종료 · 내일 예약 가능", now:"지금: ", qrSoon:"PayNow QR 준비 중",
+ spot:"59동 B1 로비 밖, 벤치 옆",
+ americano:["아메리카노","에스프레소에 물을 더한 부드럽고 진한 커피"], latte:["라떼","에스프레소에 부드러운 우유를 듬뿍"], mocha:["모카","초콜릿 소스, 에스프레소, 스팀 우유"]
+},
+ta:{
+ tag:"Normanton வீட்டு கஃபே · சூடாகவோ ஐஸாகவோ, ஆர்டர் செய்தவுடன் புதிதாகத் தயாரிக்கிறோம்",
+ hours:"திறந்திருக்கும் நேரம் காலை 8:30 முதல் மதியம் 12 வரை",
+ pick:"உங்கள் பானத்தைத் தேர்ந்தெடுங்கள்", yourOrder:"உங்கள் ஆர்டர்",
+ hoursNote:"ஆர்டர் செய்வதற்கு முன் எங்கள் நேரத்தைப் பாருங்கள்: <b>காலை 8:30 முதல் மதியம் 12 வரை</b>. இந்த நேரத்திற்கு வெளியே ஆர்டர் செய்கிறீர்களா? கீழே முன்பதிவு நேரத்தைத் தேர்ந்தெடுங்கள்.",
+ delivery:"டெலிவரி கட்டணம்", tipLine:"பாரிஸ்டாக்களுக்கு டிப்ஸ்", total:"மொத்தம்",
+ lName:"உங்கள் பெயர்", phName:"உதா: Auntie Mei",
+ lHow:"நீங்களே வாங்குவீர்களா, டெலிவரியா?", bCollect:"நானே வாங்குவேன்", bDeliver:"டெலிவரி +$0.50",
+ pickBox:"வாங்கும் இடம்: <b>பிளாக் 59, B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்</b>. நீங்கள் தேர்ந்தெடுத்த நேரத்தில் 5 நிமிடம் காத்திருப்போம். நீங்கள் வராவிட்டால், உங்கள் பெயரை எழுதி காபியை பெஞ்சில் வைத்துவிடுவோம்.",
+ addrNote:"டெலிவரி கட்டணம் <b>$0.50</b>. நீங்கள் ஆர்டர் செய்த சுமார் <b>15 நிமிடங்களில்</b>, அல்லது முன்பதிவு செய்த நேரத்தில், பிளாக் 59 B1 லாபிக்கு வெளியே உள்ள பெஞ்சுக்குக் கொண்டு வருவோம்.",
+ lMeet:"சந்திக்கும் இடம்", lTip:"பாரிஸ்டாக்களுக்கு டிப்ஸ்? (விருப்பம்)", noTip:"வேண்டாம்",
+ lWhen:"எப்போது வேண்டும்?", lNote:"குறிப்பு (விருப்பம்)", phNote:"குறைவான இனிப்பு, கூடுதல் ஐஸ்…",
+ warn1:"<b>தெரிந்துகொள்ளுங்கள்:</b> உங்கள் கட்டண ஸ்கிரீன்ஷாட் கிடைத்து, பணம் வந்ததைப் பார்த்த பிறகுதான் பானங்களைத் தயாரிக்கத் தொடங்குவோம். புரிந்துகொண்டதற்கு நன்றி!",
+ go:"ஆர்டர் செய்து பணம் செலுத்துங்கள்",
+ story:"எங்கள் கதை",
+ story1:"Cafe 59 என்பது இரண்டு இளம் பாரிஸ்டாக்கள் நடத்தும் ஒரு சிறிய வீட்டு கஃபே. எங்கள் சொந்தப் பாக்கெட் மணியை நாங்களே சம்பாதிக்க விரும்பினோம். அதனால் கேட்பதற்குப் பதிலாக, நாங்கள் விரும்பும் காபி தயாரிப்பை ஒரு பக்கத் தொழிலாகத் தொடங்கினோம்.",
+ story2:"மெனு, விலை, செய்முறை எல்லாவற்றையும் நாங்களே திட்டமிட்டோம். ஒவ்வொரு பானமும் புதிதாக அரைத்த 18 கிராம் காபிக் கொட்டையில் எடுக்கும் எஸ்பிரெசோவுடன் தொடங்குகிறது. பிறகு சுடுநீர், பால் அல்லது சாக்லேட் சேர்க்கிறோம். நீங்கள் செய்யும் ஒவ்வொரு ஆர்டரும் (ஒவ்வொரு டிப்ஸும்!) கஃபேயைத் தொடர்ந்து நடத்த உதவுகிறது. உங்கள் ஆதரவுக்கு நன்றி!",
+ beansH:"எங்கள் காபிக் கொட்டைகளும் இயந்திரமும்",
+ beansP:"எங்கள் காபி இயந்திரமும் காபிக் கொட்டைகளும் <b>ASK Coffee Roastery</b> இலிருந்து வருகின்றன. இந்தச் சுவை பிடித்து வீட்டுக்கு வாங்க விரும்புகிறீர்களா? CY ஐத் தொடர்பு கொள்ளுங்கள்: <b>+65 9768 5448</b>.",
+ beansBtn:"WhatsApp இல் CY க்கு மெசேஜ் அனுப்புங்கள்",
+ igH:"Instagram இல் எங்களைப் பின்தொடருங்கள்", igP:"புதிய பானங்கள், திரைக்குப் பின்னால், திறப்புச் செய்திகள்: <b>@cafe59normanton</b>", igBtn:"Instagram ஐத் திறக்கவும்",
+ foot1:"Cafe 59 · இரண்டு இளம் பாரிஸ்டாக்கள் வீட்டிலிருந்து நடத்துகிறார்கள்", foot2:"PayNow ஏற்கப்படும்",
+ orderNo:"உங்கள் ஆர்டர் எண்",
+ pay1:"உங்கள் வங்கி ஆப்பைத் திறந்து PayNow QR ஐ ஸ்கேன் செய்யுங்கள்.",
+ pay2:'தொகையாக <b id="amt2">$0.00</b> ஐ உள்ளிடுங்கள்.',
+ pay3:'reference இல் <b id="code2">C59-000</b> ஐ உள்ளிடுங்கள்.',
+ pay4:"உங்கள் கட்டணத்தின் ஸ்கிரீன்ஷாட்டை எடுத்து கீழே சேருங்கள்.",
+ warn2:"உங்கள் கட்டண ஸ்கிரீன்ஷாட்டைச் சேருங்கள், நாங்கள் தயாரிக்கத் தொடங்குவோம். நன்றி!",
+ paid:"பணம் செலுத்திவிட்டேன்", back:"பின்செல்",
+ send1:"<b>ஆர்டரை அனுப்பு</b> என்பதைத் தட்டி, அதே WhatsApp உரையாடலில் (8972 1678) உங்கள் கட்டண ஸ்கிரீன்ஷாட்டை அனுப்புங்கள்.",
+ send2:'எங்கள் கணக்கில் <b id="code3">C59-000</b> ஐப் பார்த்தவுடன் தயாரிக்கத் தொடங்குவோம்.',
+ pickStep:"<b>பிளாக் 59, B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்</b> வாருங்கள். 5 நிமிடம் காத்திருந்த பிறகு, உங்கள் பெயரை எழுதி காபியை பெஞ்சில் வைத்துவிடுவோம்.",
+ sendBtn:"ஆர்டரை அனுப்பு", copy:"ஆர்டரை நகலெடு", newOrder:"புதிய ஆர்டர்",
+ sH:"நீங்கள் ரகசியத்தைக் கண்டுபிடித்தீர்கள்!", slacker:"சோம்பேறி", sCap:"எங்கள் சோம்பேறி, மிக முக்கியமான போன் இடைவேளையில்.", alsoHim:"இதுவும் அவன்தான்", sLink:"ரகசிய இணைப்பு", close:"மூடு",
+ hot:"சூடான", iced:"ஐஸ்", add:(t,n)=>`${t} ${n} சேர்`, empty:"இன்னும் எதுவும் இல்லை. சேர்க்க ஒரு பானத்தைத் தட்டுங்கள்.", less:"ஒன்று குறை", more:"ஒன்று கூட்டு",
+ soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"ஒவ்வொரு கோப்பைக்கும் கொட்டைகளைத் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
+ asap:"கூடிய விரைவில் (சுமார் 15 நிமிடம்)", pre:(w,t)=>`முன்பதிவு: ${w} ${t}`, today:"இன்று", tomorrow:"நாளை", ready:t=>`கூடிய விரைவில், சுமார் ${t} க்குத் தயார்`,
+ errName:"உங்கள் பெயரைச் சொல்லுங்கள்.", errSpot:"சந்திக்கும் இடத்தைத் தேர்ந்தெடுங்கள்.",
+ payH:"உறுதிசெய்ய பணம் செலுத்துங்கள்", thanks:"நன்றி!", shotAdd:"கட்டண ஸ்கிரீன்ஷாட்டைச் சேர்", shotAdded:"சேர்க்கப்பட்டது · மாற்ற தட்டுங்கள்",
+ meet:s=>`${s} இல் உங்களைச் சந்திப்போம்.`, when:"நேரம்", copied:"நகலெடுக்கப்பட்டது!", copyFail:"நகலெடுக்க முடியவில்லை",
+ open:"திறந்திருக்கிறது", opens:"காலை 8:30க்குத் திறக்கும் · முன்பதிவு செய்யலாம்", closed:"இப்போது மூடப்பட்டுள்ளது · நாளைக்கு முன்பதிவு செய்யுங்கள்", now:"இப்போது: ", qrSoon:"PayNow QR விரைவில் வரும்",
+ spot:"பிளாக் 59 B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்",
+ americano:["அமெரிக்கானோ","எஸ்பிரெசோவும் தண்ணீரும், மென்மையாகவும் அடர்த்தியாகவும்"], latte:["லாட்டே","நிறைய கிரீமியான பாலுடன் எஸ்பிரெசோ"], mocha:["மோக்கா","சாக்லேட் சாஸ், எஸ்பிரெசோ மற்றும் ஆவியில் சூடாக்கிய பால்"]
+},
+en:{
+ hot:"Hot", iced:"Iced", add:(t,n)=>`Add ${t.toLowerCase()} ${n.toLowerCase()}`, empty:"Nothing yet. Tap a drink to add it.", less:"One less", more:"One more",
+ soon:"Coming soon", filterName:"Filter coffee", filterDesc:"We grind the beans specially for every cup, then brew it slowly by hand.",
+ asap:"As soon as possible (about 15 min)", pre:(w,t)=>`Pre-order: ${w} ${t}`, today:"Today", tomorrow:"Tomorrow", ready:t=>`As soon as possible, ready about ${t}`,
+ errName:"Please tell us your name.", errSpot:"Please pick where we should meet you.",
+ payH:"Pay to confirm", thanks:"Thank you!", shotAdd:"Add payment screenshot", shotAdded:"Screenshot added · tap to change",
+ meet:s=>`We'll meet you at ${s}.`, when:"When", copied:"Copied!", copyFail:"Couldn't copy",
+ open:"Open now", opens:"Opens at 8:30am · pre-orders open", closed:"Closed now · pre-order for tomorrow", now:"Right now: ", qrSoon:"PayNow QR coming soon",
+ spot:"Blk 59 outside the B1 lobby, by the bench"
+}};
+let lang = "en";
+try{ const v = localStorage.getItem("cafe59-lang"); if(v && L10N[v]) lang = v; }catch(e){}
+const tr = (k, ...a) => { const v = (L10N[lang][k] ?? L10N.en[k]); return typeof v==="function" ? v(...a) : v; };
+const trEn = (k, ...a) => { const v = L10N.en[k]; return typeof v==="function" ? v(...a) : v; };
+const dName = d => lang!=="en" && L10N[lang][d.id] ? L10N[lang][d.id][0] : d.name;
+const dDesc = d => lang!=="en" && L10N[lang][d.id] ? L10N[lang][d.id][1] : d.desc;
+const tTemp = t => tr(t==="Hot" ? "hot" : "iced");
+const EN_HTML = {}, EN_PH = {};
+for(const el of document.querySelectorAll("[data-i18n]")) EN_HTML[el.dataset.i18n] = el.innerHTML;
+for(const el of document.querySelectorAll("[data-i18n-ph]")) EN_PH[el.dataset.i18nPh] = el.placeholder;
+function applyLang(){
+  document.documentElement.lang = {zh:"zh-Hans"}[lang] || lang;
+  for(const el of document.querySelectorAll("[data-i18n]")){
+    const k = el.dataset.i18n, keep = [...el.querySelectorAll("[id]")].map(x => [x.id, x.textContent]);
+    el.innerHTML = lang!=="en" && typeof L10N[lang][k]==="string" ? L10N[lang][k] : EN_HTML[k];
+    for(const [id, txt] of keep){ const x = document.getElementById(id); if(x) x.textContent = txt; }
+  }
+  for(const el of document.querySelectorAll("[data-i18n-ph]")){
+    const k = el.dataset.i18nPh; el.placeholder = lang!=="en" && L10N[lang][k] ? L10N[lang][k] : EN_PH[k];
+  }
+  $("lang").value = lang;
+  $("spots").innerHTML = SPOTS.map(x => `<button type="button" data-s="${x}" aria-pressed="${x===spot}">${tr("spot")}</button>`).join("");
+  $("shotTxt").textContent = $("paid").disabled ? tr("shotAdd") : tr("shotAdded");
+  drawMenu(); drawCart(); status(); fillWhen();
+}
+
+const DRINKS = [
+  {id:"americano", name:"Americano", desc:"Espresso and water, smooth and strong", hot:5, iced:5.5, color:"#2a170e"},
+  {id:"latte", name:"Latte", desc:"Espresso with lots of creamy milk", hot:6, iced:6.5, color:"#b98a5e"},
+  {id:"mocha", name:"Mocha", desc:"Chocolate sauce, espresso and steamed milk", hot:7, iced:7.5, color:"#6b3e23"}
+];
+const choice = {americano:"Hot", latte:"Hot", mocha:"Hot"};
+let cart = [];
+let how = "Self collect";
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toFixed(2);
+let placedAt = new Date();
+const clock = d => d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+const readyAt = () => clock(new Date(placedAt.getTime()+15*60000));
+function slots(){
+  const now = new Date(), m = now.getHours()*60 + now.getMinutes(), open = m>=510 && m<720;
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let start = 510, word = "today";
+  if(open) start = Math.ceil((m+15)/15)*15;
+  else if(m>=720){ day.setDate(day.getDate()+1); word = "tomorrow"; }
+  const out = open ? [{v:"asap", t:tr("asap")}] : [];
+  for(let t=start; t<=705; t+=15){
+    const d = new Date(day.getFullYear(), day.getMonth(), day.getDate(), Math.floor(t/60), t%60);
+    out.push({v:String(d.getTime()), t:tr("pre", tr(word), clock(d)), en:trEn("pre", trEn(word), clock(d))});
+  }
+  return out;
+}
+function fillWhen(){
+  const sel = $("when"), keep = sel.value;
+  const list = slots(); slotEn = Object.fromEntries(list.map(o => [o.v, o.en]));
+  sel.innerHTML = list.map(o => `<option value="${o.v}">${o.t}</option>`).join("");
+  if([...sel.options].some(o => o.value===keep)) sel.value = keep;
+}
+let slotEn = {};
+const whenText = (en) => {
+  const sel = $("when");
+  if(sel.value==="asap") return en ? trEn("ready", readyAt()) : tr("ready", readyAt());
+  return en ? slotEn[sel.value] : sel.options[sel.selectedIndex].text;
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const cup = (c, iced) => `<svg viewBox="0 0 72 72" aria-hidden="true">
+  <ellipse cx="36" cy="64" rx="22" ry="4" fill="currentColor" opacity=".12"/>
+  ${iced
+    ? `<path d="M18 16h36l-5 44a4 4 0 0 1-4 3H27a4 4 0 0 1-4-3z" fill="#dcecf2" opacity=".7"/><path d="M20 26h32l-4 33a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3z" fill="${c}"/><rect x="26" y="30" width="9" height="9" rx="2" fill="#fff" opacity=".75"/><rect x="38" y="36" width="9" height="9" rx="2" fill="#fff" opacity=".6"/><rect x="40" y="4" width="4" height="24" rx="2" fill="#e0442b" transform="rotate(12 42 16)"/>`
+    : `<path d="M14 30h38l-3 24a8 8 0 0 1-8 7H25a8 8 0 0 1-8-7z" fill="#f3e3cf"/><path d="M52 34h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#f3e3cf" stroke-width="4"/><ellipse cx="33" cy="31" rx="18" ry="4" fill="${c}"/><path d="M27 12c-3 4 3 6 0 10M37 10c-3 4 3 6 0 10" fill="none" stroke="#c4ab99" stroke-width="3" stroke-linecap="round"/>`}
+</svg>`;
+
+function drawMenu(){
+  $("menu").innerHTML = DRINKS.map(d => `
+  <div class="drink">
+    <div class="top">${cup(d.color, choice[d.id]==="Iced")}<div><h3>${dName(d)}</h3><small>${dDesc(d)}</small></div></div>
+    <div class="temp" role="group" aria-label="${d.name} hot or iced">
+      <button type="button" data-d="${d.id}" data-t="Hot" aria-pressed="${choice[d.id]==="Hot"}">${tr("hot")}<span>${money(d.hot)}</span></button>
+      <button type="button" data-d="${d.id}" data-t="Iced" aria-pressed="${choice[d.id]==="Iced"}">${tr("iced")}<span>${money(d.iced)}</span></button>
+    </div>
+    <button type="button" class="add" data-add="${d.id}">${tr("add", tTemp(choice[d.id]), dName(d))}</button>
+  </div>`).join("") + `
+  <div class="drink soon">
+    <div class="top">${cup("#4a2a1a", false)}<div><h3>${tr("filterName")}</h3><small>${tr("filterDesc")}</small></div></div>
+    <p class="badge">${tr("soon")}</p>
+  </div>`;
+}
+
+function drawCart(){
+  if(!cart.length){ $("lines").innerHTML = `<p class="empty">${tr("empty")}</p>`; }
+  else $("lines").innerHTML = cart.map((l,i) => `
+    <div class="line"><span class="n">${lang==="en" ? l.temp+" "+l.name : tTemp(l.temp)+(lang==="zh"||lang==="ja" ? "" : " ")+dName(DRINKS.find(x=>x.id===l.id))}</span><span class="p">${money(l.price*l.qty)}</span>
+      <div class="qty"><button type="button" data-q="${i}" data-s="-1" aria-label="${tr("less")}">−</button><b>${l.qty}</b><button type="button" data-q="${i}" data-s="1" aria-label="${tr("more")}">+</button><span style="color:var(--soft)">× ${money(l.price)}</span></div>
+    </div>`).join("");
+  const fee = cart.length && how==="Deliver";
+  $("feeLine").hidden = !fee;
+  $("tipLine").hidden = !(cart.length && tip); $("tipAmt").textContent = money(tip);
+  $("total").textContent = money(total());
+  $("go").disabled = !cart.length;
+}
+const FEE = 0.5;
+const SPOTS = ["Blk 59 outside the B1 lobby, by the bench"];
+let spot = SPOTS[0];
+const drinksTotal = () => cart.reduce((s,l) => s + l.price*l.qty, 0);
+let tip = 0;
+const total = () => cart.length ? drinksTotal() + (how==="Deliver" ? FEE : 0) + tip : 0;
+$("tips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  tip = +b.dataset.t;
+  for(const x of $("tips").children) x.setAttribute("aria-pressed", x===b);
+  drawCart();
+});
+$("spots").innerHTML = SPOTS.map(x => `<button type="button" data-s="${x}" aria-pressed="${x===spot}">${x}</button>`).join("");
+$("spots").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  spot = b.dataset.s;
+  for(const x of $("spots").children) x.setAttribute("aria-pressed", x===b);
+  $("err").textContent = "";
+});
+
+$("menu").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.t){ choice[b.dataset.d] = b.dataset.t; drawMenu(); return; }
+  if(b.dataset.add){
+    const d = DRINKS.find(x => x.id===b.dataset.add), t = choice[d.id];
+    const ex = cart.find(l => l.id===d.id && l.temp===t);
+    if(ex) ex.qty++; else cart.push({id:d.id, name:d.name, temp:t, price:t==="Hot"?d.hot:d.iced, qty:1});
+    drawCart();
+  }
+});
+$("lines").addEventListener("click", e => {
+  const b = e.target.closest("button[data-q]"); if(!b) return;
+  const l = cart[+b.dataset.q]; l.qty += +b.dataset.s;
+  if(l.qty<=0) cart.splice(+b.dataset.q,1);
+  drawCart();
+});
+$("how").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  how = b.dataset.v;
+  for(const x of $("how").children) x.setAttribute("aria-pressed", x===b);
+  $("addrBox").hidden = how!=="Deliver";
+  $("pickBox").hidden = how==="Deliver";
+  drawCart();
+});
+
+let summary = "";
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("name").value.trim(), note = $("note").value.trim();
+  if(!cart.length) return;
+  if(!name){ $("err").textContent = tr("errName"); $("name").focus(); return; }
+  if(how==="Deliver" && !spot){ $("err").textContent = tr("errSpot"); $("spots").firstElementChild.focus(); return; }
+  $("err").textContent = "";
+  placedAt = new Date();
+  const code = "C59-" + String(placedAt.getHours()).padStart(2,"0") + String(placedAt.getMinutes()).padStart(2,"0") + "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)];
+  const amt = money(total());
+  summary = [`Cafe 59 order ${code}`, `Name: ${name}`, how==="Deliver" ? `Deliver to: ${spot}` : "Self collect at Blk 59 outside the B1 lobby, by the bench (wait 5 min, then leave on bench with name)", `When: ${whenText(true)}`,
+    ...cart.map(l => `${l.qty} × ${l.temp} ${l.name} — ${money(l.price*l.qty)}`),
+    how==="Deliver" ? "Delivery: $0.50" : "", tip ? `Tip: ${money(tip)}` : "", `Total: ${amt}`, note?`Note: ${note}`:"", `Customer says paid by PayNow, reference ${code}. Payment screenshot attached next. Check payment before making.`].filter(Boolean).join("\n");
+  $("code").textContent = $("code2").textContent = $("code3").textContent = code;
+  $("dt").textContent = tr("payH");
+  $("stepPay").hidden = false; $("stepSend").hidden = true;
+  $("shot").value = ""; $("shotImg").hidden = true; $("shotImg").removeAttribute("src"); $("paid").disabled = true; $("shotTxt").textContent = tr("shotAdd");
+  $("pickStep").hidden = how==="Deliver";
+  $("dropStep").hidden = how!=="Deliver";
+  $("dropStep").textContent = how==="Deliver" ? tr("meet", tr("spot")) : "";
+  $("whenStep").textContent = tr("when") + (lang==="zh"||lang==="ja" ? "：" : ": ") + whenText();
+  $("amt").textContent = $("amt2").textContent = amt;
+  $("qr").innerHTML = PAYNOW_QR ? `<img alt="Cafe 59 PayNow QR code" src="${esc(PAYNOW_QR)}">` : tr("qrSoon");
+  const wa = $("wa");
+  if(WHATSAPP){ wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(summary); wa.hidden = false; }
+  else wa.hidden = true;
+  $("dlg").showModal();
+});
+$("shot").addEventListener("change", () => {
+  const f = $("shot").files[0];
+  if(!f) return;
+  $("shotImg").src = URL.createObjectURL(f); $("shotImg").hidden = false;
+  $("paid").disabled = false;
+  $("shotTxt").textContent = tr("shotAdded");
+});
+$("paid").addEventListener("click", () => {
+  $("dt").textContent = tr("thanks");
+  $("stepPay").hidden = true; $("stepSend").hidden = false;
+});
+$("cancel").addEventListener("click", () => $("dlg").close());
+$("copy").addEventListener("click", async () => {
+  try{ await navigator.clipboard.writeText(summary); $("copy").textContent = tr("copied"); }
+  catch{ $("copy").textContent = tr("copyFail"); }
+  setTimeout(() => $("copy").textContent = lang==="en" ? EN_HTML.copy : L10N[lang].copy, 1800);
+});
+$("done").addEventListener("click", () => {
+  cart = []; tip = 0; for(const x of $("tips").children) x.setAttribute("aria-pressed", x.dataset.t==="0"); $("note").value = ""; drawCart(); $("dlg").close();
+});
+
+let taps = 0, tapT;
+$("logo").addEventListener("click", () => {
+  taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 1500);
+  if(taps >= 5){ taps = 0; $("secret").showModal(); }
+});
+$("sclose").addEventListener("click", () => $("secret").close());
+drawMenu(); drawCart();
+function status(){
+  const d = new Date(), m = d.getHours()*60 + d.getMinutes();
+  const open = m >= 510 && m < 720;
+  $("status").textContent = open ? tr("open") : (m < 510 ? tr("opens") : tr("closed"));
+  $("status").className = open ? "open" : "";
+  $("status2").textContent = tr("now") + $("status").textContent + (lang==="zh"||lang==="ja" ? "。" : ".");
+}
+$("lang").addEventListener("change", () => {
+  lang = $("lang").value;
+  try{ localStorage.setItem("cafe59-lang", lang); }catch(e){}
+  applyLang();
+});
+status(); fillWhen(); if(lang!=="en") applyLang();
+setInterval(() => { status(); fillWhen(); }, 60000);
+}
+</script>
+</body>
+</html>
