@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cafe 59 orders</title>
-<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot espresso drinks, or a hand-brewed filter coffee from three single-origin beans, adjust quantities, choose self collection or a $0.50 delivery to a meeting point, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
+<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot espresso drinks, or a hand-brewed filter coffee from three single-origin beans, each with tasting notes that open on a tap, adjust quantities, choose self collection or a $0.50 delivery to a meeting point, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +69,16 @@ input,textarea,select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;b
 .price{margin:0;font:800 22px Nunito,sans-serif}
 .beanpick{display:grid;gap:8px}
 .beanpick button{font:inherit;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;min-height:44px;padding:8px 12px;cursor:pointer;font-weight:600}
-.beanpick span{flex:1 1 auto;min-width:0}.beanpick b{flex:none}
+.beanpick span{flex:1 1 auto;min-width:0}
+.beanpick span b{display:block}
+.beanpick button{align-items:flex-start;width:100%}
+.bean details{padding:0 12px}
+.bean summary{cursor:pointer;color:var(--red);font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.bean summary::-webkit-details-marker{display:none}
+.bean summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.bean details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.bean details p{margin:0 0 4px;font-size:15px;line-height:1.4}
+.bean details p.dt{color:var(--soft);font-size:13px;margin-bottom:8px}.beanpick b{flex:none}
 .beanpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .badge{margin:auto 0 0;text-align:center;font:400 28px "Gochi Hand",cursive;color:var(--red);border:2px dashed var(--red);border-radius:12px;padding:4px}
 #logo{cursor:pointer}
@@ -208,7 +217,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.17 (20 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.18 (20 Dec 2026)</span>
   </div>
 </footer>
 
@@ -317,7 +326,7 @@ zh:{
  sendBtn:"发送订单", copy:"复制订单", newOrder:"新订单",
  sH:"你发现了秘密！", slacker:"偷懒王", sCap:"我们的偷懒王，正在进行非常重要的手机休息。", alsoHim:"也是他", sLink:"秘密链接", close:"关闭",
  hot:"热", iced:"冰", add:(t,n)=>`加入${t}${n}`, empty:"还没有饮品。点一下饮品就能加入。", less:"减一杯", more:"加一杯",
- pickBean:"选择咖啡豆", addFilter:"加入手冲咖啡", soon:"即将推出", filterName:"手冲咖啡", filterDesc:"选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。",
+ moreNotes:"风味描述", pickBean:"选择咖啡豆", addFilter:"加入手冲咖啡", soon:"即将推出", filterName:"手冲咖啡", filterDesc:"选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。",
  asap:"尽快（大约15分钟）", pre:(w,t)=>`预订：${w} ${t}`, today:"今天", tomorrow:"明天", ready:t=>`尽快，大约 ${t} 好`,
  errName:"请告诉我们你的名字。", errSpot:"请选择见面地点。",
  payH:"付款确认订单", thanks:"谢谢你！", shotAdd:"上传付款截图", shotAdded:"已上传截图 · 点击更换",
@@ -361,7 +370,7 @@ ja:{
  sendBtn:"注文を送る", copy:"注文をコピー", newOrder:"新しい注文",
  sH:"秘密を見つけたね！", slacker:"サボり屋", sCap:"うちのサボり屋、とっても大事なスマホ休憩中。", alsoHim:"これも彼", sLink:"秘密のリンク", close:"閉じる",
  hot:"ホット", iced:"アイス", add:(t,n)=>`${t}${n}を追加`, empty:"まだ何もありません。ドリンクをタップして追加してください。", less:"1つ減らす", more:"1つ増やす",
- pickBean:"豆を選ぶ", addFilter:"フィルターコーヒーを追加", soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。",
+ moreNotes:"テイスティングノート", pickBean:"豆を選ぶ", addFilter:"フィルターコーヒーを追加", soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。",
  asap:"できるだけ早く（約15分）", pre:(w,t)=>`予約：${w} ${t}`, today:"今日", tomorrow:"明日", ready:t=>`できるだけ早く、${t}ごろ完成`,
  errName:"お名前を入力してください。", errSpot:"待ち合わせ場所を選んでください。",
  payH:"お支払いで注文確定", thanks:"ありがとうございます！", shotAdd:"スクリーンショットを追加", shotAdded:"追加しました · タップで変更",
@@ -405,7 +414,7 @@ ko:{
  sendBtn:"주문 보내기", copy:"주문 복사", newOrder:"새 주문",
  sH:"비밀을 찾았어요!", slacker:"게으름뱅이", sCap:"우리 게으름뱅이, 아주 중요한 폰 휴식 중이에요.", alsoHim:"이것도 그 사람", sLink:"비밀 링크", close:"닫기",
  hot:"따뜻한", iced:"아이스", add:(t,n)=>`${t} ${n} 추가`, empty:"아직 아무것도 없어요. 음료를 눌러서 추가하세요.", less:"하나 빼기", more:"하나 더",
- pickBean:"원두 선택", addFilter:"필터 커피 추가", soon:"곧 출시", filterName:"필터 커피", filterDesc:"원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요.",
+ moreNotes:"테이스팅 노트", pickBean:"원두 선택", addFilter:"필터 커피 추가", soon:"곧 출시", filterName:"필터 커피", filterDesc:"원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요.",
  asap:"최대한 빨리 (약 15분)", pre:(w,t)=>`예약: ${w} ${t}`, today:"오늘", tomorrow:"내일", ready:t=>`최대한 빨리, ${t}쯤 준비 완료`,
  errName:"이름을 알려 주세요.", errSpot:"만나는 장소를 골라 주세요.",
  payH:"결제하고 주문 확정", thanks:"감사합니다!", shotAdd:"결제 스크린샷 추가", shotAdded:"추가 완료 · 눌러서 변경",
@@ -449,7 +458,7 @@ ta:{
  sendBtn:"ஆர்டரை அனுப்பு", copy:"ஆர்டரை நகலெடு", newOrder:"புதிய ஆர்டர்",
  sH:"நீங்கள் ரகசியத்தைக் கண்டுபிடித்தீர்கள்!", slacker:"சோம்பேறி", sCap:"எங்கள் சோம்பேறி, மிக முக்கியமான போன் இடைவேளையில்.", alsoHim:"இதுவும் அவன்தான்", sLink:"ரகசிய இணைப்பு", close:"மூடு",
  hot:"சூடான", iced:"ஐஸ்", add:(t,n)=>`${t} ${n} சேர்`, empty:"இன்னும் எதுவும் இல்லை. சேர்க்க ஒரு பானத்தைத் தட்டுங்கள்.", less:"ஒன்று குறை", more:"ஒன்று கூட்டு",
- pickBean:"காபிக் கொட்டையைத் தேர்ந்தெடுங்கள்", addFilter:"ஃபில்டர் காபி சேர்", soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
+ moreNotes:"சுவைக் குறிப்புகள்", pickBean:"காபிக் கொட்டையைத் தேர்ந்தெடுங்கள்", addFilter:"ஃபில்டர் காபி சேர்", soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
  asap:"கூடிய விரைவில் (சுமார் 15 நிமிடம்)", pre:(w,t)=>`முன்பதிவு: ${w} ${t}`, today:"இன்று", tomorrow:"நாளை", ready:t=>`கூடிய விரைவில், சுமார் ${t} க்குத் தயார்`,
  errName:"உங்கள் பெயரைச் சொல்லுங்கள்.", errSpot:"சந்திக்கும் இடத்தைத் தேர்ந்தெடுங்கள்.",
  payH:"உறுதிசெய்ய பணம் செலுத்துங்கள்", thanks:"நன்றி!", shotAdd:"கட்டண ஸ்கிரீன்ஷாட்டைச் சேர்", shotAdded:"சேர்க்கப்பட்டது · மாற்ற தட்டுங்கள்",
@@ -460,7 +469,7 @@ ta:{
 },
 en:{
  hot:"Hot", iced:"Iced", add:(t,n)=>`Add ${t.toLowerCase()} ${n.toLowerCase()}`, empty:"Nothing yet. Tap a drink to add it.", less:"One less", more:"One more",
- pickBean:"Choose your beans", addFilter:"Add filter coffee", soon:"Coming soon", filterName:"Filter coffee", filterDesc:"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.",
+ moreNotes:"Tasting notes", pickBean:"Choose your beans", addFilter:"Add filter coffee", soon:"Coming soon", filterName:"Filter coffee", filterDesc:"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.",
  asap:"As soon as possible (about 15 min)", pre:(w,t)=>`Pre-order: ${w} ${t}`, today:"Today", tomorrow:"Tomorrow", ready:t=>`As soon as possible, ready about ${t}`,
  errName:"Please tell us your name.", errSpot:"Please pick where we should meet you.",
  payH:"Pay to confirm", thanks:"Thank you!", shotAdd:"Add payment screenshot", shotAdded:"Screenshot added · tap to change",
@@ -500,10 +509,27 @@ const DRINKS = [
 ];
 const choice = {americano:"Hot", latte:"Hot"};
 const BEANS = [
-  {id:"s4", name:"S4 Yunnan Natural", price:7},
-  {id:"s20", name:"S20 El Salvador Washed", price:8},
-  {id:"s19", name:"S19 Ethiopia Yirgacheffe Geisha Natural", price:9}
+  {id:"s4", name:"S4 Yunnan Natural", price:7, notes:{
+    en:["Red wine, tropical fruits, sweet & low acidity","Catimor · Medium light roast · Baoshan, Yunnan"],
+    zh:["红酒、热带水果、高甜感、低酸质","卡迪姆 · 浅中烘焙 · 云南保山"],
+    ja:["赤ワイン、トロピカルフルーツ、甘みが強く酸味は控えめ","カティモール · 中浅煎り · 雲南 保山"],
+    ko:["레드와인, 열대과일, 높은 단맛, 낮은 산미","카티모르 · 미디엄 라이트 로스트 · 윈난 바오산"],
+    ta:["ரெட் ஒயின், வெப்பமண்டலப் பழங்கள், அதிக இனிப்பு, குறைந்த புளிப்பு","Catimor · நடுத்தர-லேசான வறுப்பு · யுன்னான், சீனா"]}},
+  {id:"s20", name:"S20 El Salvador Washed", price:8, notes:{
+    en:["Cinnamon, tangerine, maple syrup, lemony & bittersweet","Pacamara SHG+ · Medium dark roast · Santa Ana"],
+    zh:["肉桂、橘子、枫糖、柠檬酸、甜中带微苦","帕卡马拉 · 中深焙 · 萨尔瓦多圣安娜"],
+    ja:["シナモン、みかん、メープルシロップ、レモンのような酸味、ほろ苦い甘さ","パカマラ SHG+ · 中深煎り · サンタアナ"],
+    ko:["시나몬, 귤, 메이플 시럽, 레몬 같은 산미, 달콤쌉싸름함","파카마라 SHG+ · 미디엄 다크 로스트 · 산타아나"],
+    ta:["இலவங்கப்பட்டை, ஆரஞ்சு, மேப்பிள் சிரப், எலுமிச்சைப் புளிப்பு, இனிப்பும் லேசான கசப்பும்","Pacamara SHG+ · நடுத்தர-அடர் வறுப்பு · சாண்டா அனா"]}},
+  {id:"s19", name:"S19 Ethiopia Yirgacheffe Geisha Natural", price:9, notes:{
+    en:["Jasmine, cherry, strawberry, lemongrass, peach, grapes","Gesha · Light roast · Yirgacheffe"],
+    zh:["茉莉花香、樱桃、草莓、柠檬草、桃子、葡萄","瑰夏 · 浅焙 · 埃塞俄比亚耶加雪菲"],
+    ja:["ジャスミン、チェリー、いちご、レモングラス、桃、ぶどう","ゲイシャ · 浅煎り · イルガチェフェ"],
+    ko:["재스민, 체리, 딸기, 레몬그라스, 복숭아, 포도","게이샤 · 라이트 로스트 · 예가체프"],
+    ta:["மல்லிகை, செர்ரி, ஸ்ட்ராபெர்ரி, எலுமிச்சைப் புல், பீச், திராட்சை","Gesha · லேசான வறுப்பு · யிர்காசெஃபே"]}}
 ];
+const bNotes = x => x.notes[lang] || x.notes.en;
+const openNotes = new Set();
 let bean = "s4";
 let cart = [];
 let how = "Self collect";
@@ -556,7 +582,7 @@ function drawMenu(){
   <div class="drink">
     <div class="top">${cup("#4a2a1a", false)}<div><h3>${tr("filterName")}</h3><small>${tr("filterDesc")}</small></div></div>
     <div class="beanpick" role="group" aria-label="${tr("pickBean")}">
-      ${BEANS.map(x => `<button type="button" data-bean="${x.id}" aria-pressed="${x.id===bean}"><span>${x.name}</span><b>${money(x.price)}</b></button>`).join("")}
+      ${BEANS.map(x => `<div class="bean"><button type="button" data-bean="${x.id}" aria-pressed="${x.id===bean}"><span><b>${x.name}</b></span><b>${money(x.price)}</b></button><details data-notes="${x.id}"${openNotes.has(x.id) ? " open" : ""}><summary>${tr("moreNotes")}</summary><p>${bNotes(x)[0]}</p><p class="dt">${bNotes(x)[1]}</p></details></div>`).join("")}
     </div>
     <button type="button" class="add" data-addf="1">${tr("addFilter")}</button>
   </div>`;
@@ -594,6 +620,10 @@ $("spots").addEventListener("click", e => {
   $("err").textContent = "";
 });
 
+$("menu").addEventListener("toggle", e => {
+  const d = e.target; if(!d.dataset || !d.dataset.notes) return;
+  if(d.open) openNotes.add(d.dataset.notes); else openNotes.delete(d.dataset.notes);
+}, true);
 $("menu").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   if(b.dataset.t){ choice[b.dataset.d] = b.dataset.t; drawMenu(); return; }
