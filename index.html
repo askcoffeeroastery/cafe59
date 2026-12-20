@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cafe 59 orders</title>
-<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot espresso drinks, or a hand-brewed filter coffee from three single-origin beans, each with tasting notes that open on a tap, adjust quantities, choose self collection or a $0.50 delivery to a meeting point, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
+<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot espresso drinks, or a hand-brewed filter coffee from three single-origin beans, each with tasting notes that open on a tap, adjust quantities, collect at a bench by the lobby, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -159,8 +159,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <form id="f" novalidate>
         <label for="name" data-i18n="lName">Your name</label>
         <input id="name" autocomplete="name" placeholder="e.g. Auntie Mei" data-i18n-ph="phName">
-        <label data-i18n="lHow">Self collect or deliver?</label>
-        <div class="how" id="how">
+        <label data-i18n="lHow" hidden>Self collect or deliver?</label>
+        <div class="how" id="how" hidden>
           <button type="button" data-v="Self collect" aria-pressed="true" data-i18n="bCollect">Self collect</button>
           <button type="button" data-v="Deliver" aria-pressed="false" data-i18n="bDeliver">Deliver +$0.50</button>
         </div>
@@ -217,7 +217,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.18 (20 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.19 (20 Dec 2026)</span>
   </div>
 </footer>
 
