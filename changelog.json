@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.29",
+  "date": "2026-12-20",
+  "notes": "Payment screen: “Copy order number” button, and clearer instruction to paste it in Add comments for recipient."
+ },
+ {
   "version": "1.28",
   "date": "2026-12-20",
   "notes": "Fixed the + and − quantity buttons. Add buttons now flash “✓ Added”, and phones show a “View order” bar with the item count and total."

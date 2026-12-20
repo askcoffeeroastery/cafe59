@@ -51,6 +51,7 @@ aside{background:var(--card);border:2px solid var(--line);border-radius:20px;pad
 .cartbar button{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 17px Nunito,sans-serif;cursor:pointer}
 @media(min-width:861px){.cartbar{display:none!important}}
 .add.done{background:#1f7a3d}
+.ghost.copycode{display:inline-grid;padding:0 18px;margin:0 auto 6px;border-color:var(--red);color:var(--red)}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
 .pop{animation:pop .35s ease}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
@@ -241,7 +242,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.28 (20 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.29 (20 Dec 2026)</span>
   </div>
 </footer>
 
@@ -250,13 +251,14 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <h2 id="dt">Pay to confirm</h2>
     <p style="margin:6px 0 0" data-i18n="orderNo">Your order number</p>
     <div class="code" id="code">C59-000</div>
+    <div><button class="ghost copycode" id="copyCode" type="button" data-i18n="copyCode">Copy order number</button></div>
     <div class="amt" id="amt">$0.00</div>
     <div id="stepPay">
       <div class="qr" id="qr"></div>
       <ol>
         <li data-i18n="pay1">Open your banking app and scan the PayNow QR.</li>
         <li data-i18n="pay2">Type in <b id="amt2">$0.00</b> as the amount.</li>
-        <li data-i18n="pay3">Put <b id="code2">C59-000</b> in the reference.</li>
+        <li data-i18n="pay3">Paste <b id="code2">C59-000</b> in <b>Add comments for recipient</b> (some banks call it reference or message).</li>
         <li data-i18n="pay4">Take a screenshot of your payment and add it below.</li>
       </ol>
       <label for="shot" class="shotbox" id="shotLabel">
@@ -341,7 +343,7 @@ zh:{
  orderNo:"你的订单号",
  pay1:"打开银行应用，扫描 PayNow 二维码。",
  pay2:'输入金额 <b id="amt2">$0.00</b>。',
- pay3:'在备注（reference）中填写 <b id="code2">C59-000</b>。',
+ pay3:'把 <b id="code2">C59-000</b> 粘贴到<b>付款备注</b>（Add comments for recipient，有些银行叫 reference 或 message）。',
  pay4:"截图你的付款记录，并在下方上传。",
  warn2:"请上传付款截图，我们就可以开始制作了。谢谢！",
  paid:"我已付款", back:"返回",
@@ -351,7 +353,7 @@ zh:{
  waAlt:"WhatsApp 没有打开？点这里", sendBtn:"发送订单", copy:"复制订单", newOrder:"新订单",
  sH:"你发现了秘密！", slacker:"偷懒王", sCap:"我们的偷懒王，正在进行非常重要的手机休息。", alsoHim:"也是他", sLink:"秘密链接", close:"关闭",
  hot:"热", iced:"冰", add:n=>`加入${n}`, empty:"还没有饮品。点一下饮品就能加入。", less:"减一杯", more:"加一杯",
- lTime:"取餐时间（每15分钟）", noSlots:"目前没有可选的取餐时间。", paused:"抱歉，我们暂时不接受订单。", addonsLbl:"加料", daily:"每天", noHours:"暂停营业", added:"✓ 已加入", viewOrder:(n,t)=>`查看订单 · ${n}杯 · ${t}`, moreNotes:"风味描述", pickBean:"选择咖啡豆", addFilter:"加入手冲咖啡", soon:"即将推出", filterName:"手冲咖啡", filterDesc:"选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。",
+ lTime:"取餐时间（每15分钟）", noSlots:"目前没有可选的取餐时间。", paused:"抱歉，我们暂时不接受订单。", addonsLbl:"加料", daily:"每天", noHours:"暂停营业", added:"✓ 已加入", viewOrder:(n,t)=>`查看订单 · ${n}杯 · ${t}`, copyCode:"复制订单号", copiedCode:"已复制！请粘贴到付款备注", moreNotes:"风味描述", pickBean:"选择咖啡豆", addFilter:"加入手冲咖啡", soon:"即将推出", filterName:"手冲咖啡", filterDesc:"选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。",
  asap:"尽快（大约15分钟）", pre:(w,t)=>`预订：${w} ${t}`, today:"今天", tomorrow:"明天", ready:t=>`尽快，大约 ${t} 好`,
  errName:"请告诉我们你的名字。", errSpot:"请选择见面地点。",
  payH:"付款确认订单", thanks:"谢谢你！", shotAdd:"上传付款截图", shotAdded:"已上传截图 · 点击更换",
@@ -385,7 +387,7 @@ ja:{
  orderNo:"注文番号",
  pay1:"銀行アプリを開いて、PayNow の QR コードを読み取ってください。",
  pay2:'金額に <b id="amt2">$0.00</b> を入力してください。',
- pay3:'参照欄（reference）に <b id="code2">C59-000</b> を入力してください。',
+ pay3:'<b id="code2">C59-000</b> を<b>受取人へのメッセージ欄</b>（Add comments for recipient。銀行によっては reference や message）に貼り付けてください。',
  pay4:"お支払い画面のスクリーンショットを撮って、下に追加してください。",
  warn2:"お支払いのスクリーンショットを追加してください。すぐに作り始めます。ありがとうございます！",
  paid:"支払いました", back:"戻る",
@@ -395,7 +397,7 @@ ja:{
  waAlt:"WhatsApp が開かない場合はこちら", sendBtn:"注文を送る", copy:"注文をコピー", newOrder:"新しい注文",
  sH:"秘密を見つけたね！", slacker:"サボり屋", sCap:"うちのサボり屋、とっても大事なスマホ休憩中。", alsoHim:"これも彼", sLink:"秘密のリンク", close:"閉じる",
  hot:"ホット", iced:"アイス", add:n=>`${n}を追加`, empty:"まだ何もありません。ドリンクをタップして追加してください。", less:"1つ減らす", more:"1つ増やす",
- lTime:"受け取り時間（15分ごと）", noSlots:"現在選べる受け取り時間がありません。", paused:"申し訳ありません、ただいま注文を受け付けていません。", addonsLbl:"追加オプション", daily:"毎日", noHours:"休業中", added:"✓ 追加しました", viewOrder:(n,t)=>`注文を見る · ${n}点 · ${t}`, moreNotes:"テイスティングノート", pickBean:"豆を選ぶ", addFilter:"フィルターコーヒーを追加", soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。",
+ lTime:"受け取り時間（15分ごと）", noSlots:"現在選べる受け取り時間がありません。", paused:"申し訳ありません、ただいま注文を受け付けていません。", addonsLbl:"追加オプション", daily:"毎日", noHours:"休業中", added:"✓ 追加しました", viewOrder:(n,t)=>`注文を見る · ${n}点 · ${t}`, copyCode:"注文番号をコピー", copiedCode:"コピーしました！メッセージ欄に貼り付けてください", moreNotes:"テイスティングノート", pickBean:"豆を選ぶ", addFilter:"フィルターコーヒーを追加", soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。",
  asap:"できるだけ早く（約15分）", pre:(w,t)=>`予約：${w} ${t}`, today:"今日", tomorrow:"明日", ready:t=>`できるだけ早く、${t}ごろ完成`,
  errName:"お名前を入力してください。", errSpot:"待ち合わせ場所を選んでください。",
  payH:"お支払いで注文確定", thanks:"ありがとうございます！", shotAdd:"スクリーンショットを追加", shotAdded:"追加しました · タップで変更",
@@ -429,7 +431,7 @@ ko:{
  orderNo:"주문 번호",
  pay1:"은행 앱을 열고 PayNow QR 코드를 스캔하세요.",
  pay2:'금액에 <b id="amt2">$0.00</b>을 입력하세요.',
- pay3:'참조(reference)란에 <b id="code2">C59-000</b>을 입력하세요.',
+ pay3:'<b id="code2">C59-000</b>을 <b>받는 분에게 메시지</b> 칸(Add comments for recipient, 은행에 따라 reference 또는 message)에 붙여 넣으세요.',
  pay4:"결제 화면을 스크린샷으로 찍어서 아래에 추가하세요.",
  warn2:"결제 스크린샷을 추가해 주시면 바로 만들기 시작할게요. 감사해요!",
  paid:"결제했어요", back:"뒤로",
@@ -439,7 +441,7 @@ ko:{
  waAlt:"WhatsApp이 열리지 않나요? 여기를 누르세요", sendBtn:"주문 보내기", copy:"주문 복사", newOrder:"새 주문",
  sH:"비밀을 찾았어요!", slacker:"게으름뱅이", sCap:"우리 게으름뱅이, 아주 중요한 폰 휴식 중이에요.", alsoHim:"이것도 그 사람", sLink:"비밀 링크", close:"닫기",
  hot:"따뜻한", iced:"아이스", add:n=>`${n} 추가`, empty:"아직 아무것도 없어요. 음료를 눌러서 추가하세요.", less:"하나 빼기", more:"하나 더",
- lTime:"픽업 시간 (15분 간격)", noSlots:"지금 선택할 수 있는 픽업 시간이 없어요.", paused:"죄송해요, 지금은 주문을 받지 않아요.", addonsLbl:"추가 옵션", daily:"매일", noHours:"휴업 중", added:"✓ 추가됨", viewOrder:(n,t)=>`주문 보기 · ${n}개 · ${t}`, moreNotes:"테이스팅 노트", pickBean:"원두 선택", addFilter:"필터 커피 추가", soon:"곧 출시", filterName:"필터 커피", filterDesc:"원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요.",
+ lTime:"픽업 시간 (15분 간격)", noSlots:"지금 선택할 수 있는 픽업 시간이 없어요.", paused:"죄송해요, 지금은 주문을 받지 않아요.", addonsLbl:"추가 옵션", daily:"매일", noHours:"휴업 중", added:"✓ 추가됨", viewOrder:(n,t)=>`주문 보기 · ${n}개 · ${t}`, copyCode:"주문 번호 복사", copiedCode:"복사했어요! 메시지 칸에 붙여 넣으세요", moreNotes:"테이스팅 노트", pickBean:"원두 선택", addFilter:"필터 커피 추가", soon:"곧 출시", filterName:"필터 커피", filterDesc:"원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요.",
  asap:"최대한 빨리 (약 15분)", pre:(w,t)=>`예약: ${w} ${t}`, today:"오늘", tomorrow:"내일", ready:t=>`최대한 빨리, ${t}쯤 준비 완료`,
  errName:"이름을 알려 주세요.", errSpot:"만나는 장소를 골라 주세요.",
  payH:"결제하고 주문 확정", thanks:"감사합니다!", shotAdd:"결제 스크린샷 추가", shotAdded:"추가 완료 · 눌러서 변경",
@@ -473,7 +475,7 @@ ta:{
  orderNo:"உங்கள் ஆர்டர் எண்",
  pay1:"உங்கள் வங்கி ஆப்பைத் திறந்து PayNow QR ஐ ஸ்கேன் செய்யுங்கள்.",
  pay2:'தொகையாக <b id="amt2">$0.00</b> ஐ உள்ளிடுங்கள்.',
- pay3:'reference இல் <b id="code2">C59-000</b> ஐ உள்ளிடுங்கள்.',
+ pay3:'<b id="code2">C59-000</b> ஐ <b>Add comments for recipient</b> பெட்டியில் ஒட்டுங்கள் (சில வங்கிகளில் reference அல்லது message).',
  pay4:"உங்கள் கட்டணத்தின் ஸ்கிரீன்ஷாட்டை எடுத்து கீழே சேருங்கள்.",
  warn2:"உங்கள் கட்டண ஸ்கிரீன்ஷாட்டைச் சேருங்கள், நாங்கள் தயாரிக்கத் தொடங்குவோம். நன்றி!",
  paid:"பணம் செலுத்திவிட்டேன்", back:"பின்செல்",
@@ -483,7 +485,7 @@ ta:{
  waAlt:"WhatsApp திறக்கவில்லையா? இங்கே தட்டுங்கள்", sendBtn:"ஆர்டரை அனுப்பு", copy:"ஆர்டரை நகலெடு", newOrder:"புதிய ஆர்டர்",
  sH:"நீங்கள் ரகசியத்தைக் கண்டுபிடித்தீர்கள்!", slacker:"சோம்பேறி", sCap:"எங்கள் சோம்பேறி, மிக முக்கியமான போன் இடைவேளையில்.", alsoHim:"இதுவும் அவன்தான்", sLink:"ரகசிய இணைப்பு", close:"மூடு",
  hot:"சூடான", iced:"ஐஸ்", add:n=>`${n} சேர்`, empty:"இன்னும் எதுவும் இல்லை. சேர்க்க ஒரு பானத்தைத் தட்டுங்கள்.", less:"ஒன்று குறை", more:"ஒன்று கூட்டு",
- lTime:"வாங்கும் நேரம் (ஒவ்வொரு 15 நிமிடமும்)", noSlots:"இப்போது வாங்கும் நேரம் எதுவும் இல்லை.", paused:"மன்னிக்கவும், இப்போது ஆர்டர்களை ஏற்கவில்லை.", addonsLbl:"கூடுதல் தேர்வுகள்", daily:"தினமும்", noHours:"தற்காலிகமாக மூடப்பட்டுள்ளது", added:"✓ சேர்க்கப்பட்டது", viewOrder:(n,t)=>`ஆர்டரைப் பார் · ${n} · ${t}`, moreNotes:"சுவைக் குறிப்புகள்", pickBean:"காபிக் கொட்டையைத் தேர்ந்தெடுங்கள்", addFilter:"ஃபில்டர் காபி சேர்", soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
+ lTime:"வாங்கும் நேரம் (ஒவ்வொரு 15 நிமிடமும்)", noSlots:"இப்போது வாங்கும் நேரம் எதுவும் இல்லை.", paused:"மன்னிக்கவும், இப்போது ஆர்டர்களை ஏற்கவில்லை.", addonsLbl:"கூடுதல் தேர்வுகள்", daily:"தினமும்", noHours:"தற்காலிகமாக மூடப்பட்டுள்ளது", added:"✓ சேர்க்கப்பட்டது", viewOrder:(n,t)=>`ஆர்டரைப் பார் · ${n} · ${t}`, copyCode:"ஆர்டர் எண்ணை நகலெடு", copiedCode:"நகலெடுக்கப்பட்டது! கருத்துப் பெட்டியில் ஒட்டுங்கள்", moreNotes:"சுவைக் குறிப்புகள்", pickBean:"காபிக் கொட்டையைத் தேர்ந்தெடுங்கள்", addFilter:"ஃபில்டர் காபி சேர்", soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
  asap:"கூடிய விரைவில் (சுமார் 15 நிமிடம்)", pre:(w,t)=>`முன்பதிவு: ${w} ${t}`, today:"இன்று", tomorrow:"நாளை", ready:t=>`கூடிய விரைவில், சுமார் ${t} க்குத் தயார்`,
  errName:"உங்கள் பெயரைச் சொல்லுங்கள்.", errSpot:"சந்திக்கும் இடத்தைத் தேர்ந்தெடுங்கள்.",
  payH:"உறுதிசெய்ய பணம் செலுத்துங்கள்", thanks:"நன்றி!", shotAdd:"கட்டண ஸ்கிரீன்ஷாட்டைச் சேர்", shotAdded:"சேர்க்கப்பட்டது · மாற்ற தட்டுங்கள்",
@@ -494,7 +496,7 @@ ta:{
 },
 en:{
  hot:"Hot", iced:"Iced", add:n=>`Add ${n}`, empty:"Nothing yet. Tap a drink to add it.", less:"One less", more:"One more",
- added:"✓ Added", viewOrder:(n,t)=>`View order · ${n} ${n===1?"item":"items"} · ${t}`, paused:"Sorry, we're not taking orders right now.", addonsLbl:"Add-ons", daily:"Daily", noHours:"Closed for now", moreNotes:"Tasting notes", pickBean:"Choose your beans", addFilter:"Add filter coffee", soon:"Coming soon", filterName:"Filter coffee", filterDesc:"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.",
+ copiedCode:"Copied! Paste it in Add comments for recipient", added:"✓ Added", viewOrder:(n,t)=>`View order · ${n} ${n===1?"item":"items"} · ${t}`, paused:"Sorry, we're not taking orders right now.", addonsLbl:"Add-ons", daily:"Daily", noHours:"Closed for now", moreNotes:"Tasting notes", pickBean:"Choose your beans", addFilter:"Add filter coffee", soon:"Coming soon", filterName:"Filter coffee", filterDesc:"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.",
  asap:"As soon as possible (about 15 min)", pre:(w,t)=>`Pre-order: ${w} ${t}`, today:"Today", tomorrow:"Tomorrow", ready:t=>`As soon as possible, ready about ${t}`,
  errName:"Please tell us your name.", errSpot:"Please pick where we should meet you.",
  payH:"Pay to confirm", thanks:"Thank you!", shotAdd:"Add payment screenshot", shotAdded:"Screenshot added · tap to change",
@@ -776,6 +778,12 @@ $("paid").addEventListener("click", () => {
   $("stepPay").hidden = true; $("stepSend").hidden = false;
 });
 $("cancel").addEventListener("click", () => $("dlg").close());
+$("copyCode").addEventListener("click", async () => {
+  const b = $("copyCode");
+  try{ await navigator.clipboard.writeText($("code").textContent); b.textContent = tr("copiedCode"); }
+  catch{ b.textContent = tr("copyFail"); }
+  setTimeout(() => b.textContent = lang==="en" ? EN_HTML.copyCode : L10N[lang].copyCode, 2500);
+});
 $("copy").addEventListener("click", async () => {
   try{ await navigator.clipboard.writeText(summary); $("copy").textContent = tr("copied"); }
   catch{ $("copy").textContent = tr("copyFail"); }
