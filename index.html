@@ -176,7 +176,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
           <button type="button" data-v="Self collect" aria-pressed="true" data-i18n="bCollect">Self collect</button>
           <button type="button" data-v="Deliver" aria-pressed="false" data-i18n="bDeliver">Deliver +$0.50</button>
         </div>
-        <p id="pickBox" class="pick" data-i18n="pickBox">Collect at <b>Blk 59, outside the B1 lobby, by the bench</b>. We'll wait there for 5 minutes at your chosen time. If you're not there yet, we'll leave your coffee on the bench with your name on it.</p>
+        <p id="pickBox" class="pick" data-i18n="pickBox">Pick up at <b>Blk 59, outside the B1 lobby, by the bench</b>. At your pick-up time we'll WhatsApp you as we bring your coffee down, then wait 5 minutes. If you're not there yet, we'll leave it on the bench with your name on the cup. Please be on time so your coffee stays hot!</p>
         <div id="addrBox" hidden>
           <p class="pick" data-i18n="addrNote">Delivery costs <b>$0.50</b>. We bring your drinks to Blk 59 outside the B1 lobby, by the bench, about <b>15 minutes</b> after you order, or at the time you pre-order.</p>
           <label data-i18n="lMeet">Meeting point</label>
@@ -232,7 +232,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.23 (20 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.24 (20 Dec 2026)</span>
   </div>
 </footer>
 
@@ -267,7 +267,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <li data-i18n="send2">We start brewing as soon as we see <b id="code3">C59-000</b> in our account.</li>
         <li id="whenStep"></li>
         <li id="dropStep" hidden></li>
-        <li id="pickStep" data-i18n="pickStep">Come to <b>Blk 59, outside the B1 lobby, by the bench</b>. We wait 5 minutes, then leave your coffee on the bench with your name on it.</li>
+        <li id="pickStep" data-i18n="pickStep">Come to <b>Blk 59, outside the B1 lobby, by the bench</b> at your pick-up time. We'll WhatsApp you as we bring it down, wait 5 minutes, then leave it on the bench with your name on the cup.</li>
       </ol>
       <div class="row">
         <a class="add ghost" id="wa" data-i18n="sendBtn" href="#" target="_blank" rel="noopener" style="background:var(--red);color:#fff;border:0">Send order</a>
@@ -314,7 +314,7 @@ zh:{
  delivery:"送餐费", tipLine:"给咖啡师的小费", total:"总计",
  lName:"你的名字", phName:"例如：Auntie Mei",
  lHow:"自取还是送餐？", bCollect:"自取", bDeliver:"送餐 +$0.50",
- pickBox:"取餐地点：<b>59座，B1大厅外，长椅旁</b>。我们会在你选择的时间等候5分钟。如果你还没到，我们会把咖啡放在长椅上，并写上你的名字。",
+ pickBox:"取餐地点：<b>59座，B1大厅外，长椅旁</b>。到了你选择的时间，我们拿咖啡下楼时会先发 WhatsApp 通知你，并等候5分钟。如果你还没到，我们会把咖啡放在长椅上，杯子上写着你的名字。请准时来拿，咖啡才不会凉！",
  addrNote:"送餐费 <b>$0.50</b>。我们会在你下单后大约 <b>15分钟</b>，或在你预订的时间，把饮品送到59座B1大厅外的长椅旁。",
  lMeet:"见面地点", lTip:"给咖啡师小费？（可选）", noTip:"不用了",
  lWhen:"你想什么时候拿到？", lNote:"备注（可选）", phNote:"少甜、烫一点……",
@@ -337,7 +337,7 @@ zh:{
  paid:"我已付款", back:"返回",
  send1:"点击 <b>发送订单</b>，然后在同一个 WhatsApp 对话里把付款截图发给我们（8972 1678），我们就能开始了。",
  send2:'我们在账户里看到 <b id="code3">C59-000</b> 后，就会马上开始制作。',
- pickStep:"请到 <b>59座，B1大厅外，长椅旁</b>。我们等候5分钟后，会把咖啡放在长椅上，并写上你的名字。",
+ pickStep:"请在取餐时间到 <b>59座，B1大厅外，长椅旁</b>。我们拿咖啡下楼时会发 WhatsApp 通知你，等候5分钟后，会把咖啡放在长椅上，杯子上写着你的名字。",
  sendBtn:"发送订单", copy:"复制订单", newOrder:"新订单",
  sH:"你发现了秘密！", slacker:"偷懒王", sCap:"我们的偷懒王，正在进行非常重要的手机休息。", alsoHim:"也是他", sLink:"秘密链接", close:"关闭",
  hot:"热", iced:"冰", add:n=>`加入${n}`, empty:"还没有饮品。点一下饮品就能加入。", less:"减一杯", more:"加一杯",
@@ -358,7 +358,7 @@ ja:{
  delivery:"配達料", tipLine:"バリスタへのチップ", total:"合計",
  lName:"お名前", phName:"例：Auntie Mei",
  lHow:"受け取り方法は？", bCollect:"自分で受け取る", bDeliver:"配達 +$0.50",
- pickBox:"受け取り場所：<b>59棟、B1ロビーの外、ベンチのそば</b>。お選びの時間に5分間お待ちします。まだいらっしゃらない場合は、お名前を書いてベンチに置いておきます。",
+ pickBox:"受け取り場所：<b>59棟、B1ロビーの外、ベンチのそば</b>。お選びの時間にコーヒーを持って下りるときに WhatsApp でお知らせし、5分間お待ちします。まだいらっしゃらない場合は、カップにお名前を書いてベンチに置いておきます。コーヒーが冷めないよう、時間どおりにお越しください！",
  addrNote:"配達料は <b>$0.50</b> です。ご注文から約 <b>15分後</b>、または予約した時間に、59棟B1ロビーの外のベンチまでお届けします。",
  lMeet:"待ち合わせ場所", lTip:"バリスタにチップを？（任意）", noTip:"なし",
  lWhen:"いつ受け取りますか？", lNote:"メモ（任意）", phNote:"甘さ控えめ、熱めで…",
@@ -381,7 +381,7 @@ ja:{
  paid:"支払いました", back:"戻る",
  send1:"<b>注文を送る</b> をタップして、同じ WhatsApp のチャット（8972 1678）でお支払いのスクリーンショットを送ってください。",
  send2:'口座で <b id="code3">C59-000</b> を確認したら、すぐに作り始めます。',
- pickStep:"<b>59棟、B1ロビーの外、ベンチのそば</b> に来てください。5分間お待ちした後、お名前を書いてベンチに置いておきます。",
+ pickStep:"受け取り時間に <b>59棟、B1ロビーの外、ベンチのそば</b> に来てください。コーヒーを持って下りるときに WhatsApp でお知らせし、5分間お待ちした後、カップにお名前を書いてベンチに置いておきます。",
  sendBtn:"注文を送る", copy:"注文をコピー", newOrder:"新しい注文",
  sH:"秘密を見つけたね！", slacker:"サボり屋", sCap:"うちのサボり屋、とっても大事なスマホ休憩中。", alsoHim:"これも彼", sLink:"秘密のリンク", close:"閉じる",
  hot:"ホット", iced:"アイス", add:n=>`${n}を追加`, empty:"まだ何もありません。ドリンクをタップして追加してください。", less:"1つ減らす", more:"1つ増やす",
@@ -402,7 +402,7 @@ ko:{
  delivery:"배달비", tipLine:"바리스타 팁", total:"합계",
  lName:"이름", phName:"예: Auntie Mei",
  lHow:"직접 픽업 또는 배달?", bCollect:"직접 픽업", bDeliver:"배달 +$0.50",
- pickBox:"픽업 장소: <b>59동, B1 로비 밖, 벤치 옆</b>. 고르신 시간에 5분 동안 기다려요. 아직 안 오셨으면 이름을 써서 벤치 위에 커피를 놓아 둘게요.",
+ pickBox:"픽업 장소: <b>59동, B1 로비 밖, 벤치 옆</b>. 고르신 시간에 커피를 가지고 내려갈 때 WhatsApp으로 알려 드리고 5분 동안 기다려요. 아직 안 오셨으면 컵에 이름을 써서 벤치 위에 놓아 둘게요. 커피가 식지 않도록 시간에 맞춰 와 주세요!",
  addrNote:"배달비는 <b>$0.50</b>이에요. 주문 후 약 <b>15분</b> 뒤, 또는 예약하신 시간에 59동 B1 로비 밖 벤치 옆으로 가져다드려요.",
  lMeet:"만나는 장소", lTip:"바리스타에게 팁을 주시겠어요? (선택)", noTip:"팁 없음",
  lWhen:"언제 받으시겠어요?", lNote:"메모 (선택)", phNote:"덜 달게, 더 뜨겁게…",
@@ -425,7 +425,7 @@ ko:{
  paid:"결제했어요", back:"뒤로",
  send1:"<b>주문 보내기</b>를 누른 다음, 같은 WhatsApp 채팅(8972 1678)으로 결제 스크린샷을 보내 주세요.",
  send2:'계좌에서 <b id="code3">C59-000</b>이 확인되면 바로 만들기 시작해요.',
- pickStep:"<b>59동, B1 로비 밖, 벤치 옆</b>으로 와 주세요. 5분 동안 기다린 뒤, 이름을 써서 벤치 위에 커피를 놓아 둘게요.",
+ pickStep:"픽업 시간에 <b>59동, B1 로비 밖, 벤치 옆</b>으로 와 주세요. 커피를 가지고 내려갈 때 WhatsApp으로 알려 드리고, 5분 기다린 뒤 컵에 이름을 써서 벤치 위에 놓아 둘게요.",
  sendBtn:"주문 보내기", copy:"주문 복사", newOrder:"새 주문",
  sH:"비밀을 찾았어요!", slacker:"게으름뱅이", sCap:"우리 게으름뱅이, 아주 중요한 폰 휴식 중이에요.", alsoHim:"이것도 그 사람", sLink:"비밀 링크", close:"닫기",
  hot:"따뜻한", iced:"아이스", add:n=>`${n} 추가`, empty:"아직 아무것도 없어요. 음료를 눌러서 추가하세요.", less:"하나 빼기", more:"하나 더",
@@ -446,7 +446,7 @@ ta:{
  delivery:"டெலிவரி கட்டணம்", tipLine:"பாரிஸ்டாக்களுக்கு டிப்ஸ்", total:"மொத்தம்",
  lName:"உங்கள் பெயர்", phName:"உதா: Auntie Mei",
  lHow:"நீங்களே வாங்குவீர்களா, டெலிவரியா?", bCollect:"நானே வாங்குவேன்", bDeliver:"டெலிவரி +$0.50",
- pickBox:"வாங்கும் இடம்: <b>பிளாக் 59, B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்</b>. நீங்கள் தேர்ந்தெடுத்த நேரத்தில் 5 நிமிடம் காத்திருப்போம். நீங்கள் வராவிட்டால், உங்கள் பெயரை எழுதி காபியை பெஞ்சில் வைத்துவிடுவோம்.",
+ pickBox:"வாங்கும் இடம்: <b>பிளாக் 59, B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்</b>. நீங்கள் தேர்ந்தெடுத்த நேரத்தில் காபியைக் கொண்டு வரும்போது WhatsApp இல் தெரிவித்து, 5 நிமிடம் காத்திருப்போம். நீங்கள் வராவிட்டால், கோப்பையில் உங்கள் பெயரை எழுதி பெஞ்சில் வைத்துவிடுவோம். காபி ஆறாமல் இருக்க நேரத்திற்கு வாருங்கள்!",
  addrNote:"டெலிவரி கட்டணம் <b>$0.50</b>. நீங்கள் ஆர்டர் செய்த சுமார் <b>15 நிமிடங்களில்</b>, அல்லது முன்பதிவு செய்த நேரத்தில், பிளாக் 59 B1 லாபிக்கு வெளியே உள்ள பெஞ்சுக்குக் கொண்டு வருவோம்.",
  lMeet:"சந்திக்கும் இடம்", lTip:"பாரிஸ்டாக்களுக்கு டிப்ஸ்? (விருப்பம்)", noTip:"வேண்டாம்",
  lWhen:"எப்போது வேண்டும்?", lNote:"குறிப்பு (விருப்பம்)", phNote:"குறைவான இனிப்பு, கூடுதல் சூடு…",
@@ -469,7 +469,7 @@ ta:{
  paid:"பணம் செலுத்திவிட்டேன்", back:"பின்செல்",
  send1:"<b>ஆர்டரை அனுப்பு</b> என்பதைத் தட்டி, அதே WhatsApp உரையாடலில் (8972 1678) உங்கள் கட்டண ஸ்கிரீன்ஷாட்டை அனுப்புங்கள்.",
  send2:'எங்கள் கணக்கில் <b id="code3">C59-000</b> ஐப் பார்த்தவுடன் தயாரிக்கத் தொடங்குவோம்.',
- pickStep:"<b>பிளாக் 59, B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்</b> வாருங்கள். 5 நிமிடம் காத்திருந்த பிறகு, உங்கள் பெயரை எழுதி காபியை பெஞ்சில் வைத்துவிடுவோம்.",
+ pickStep:"வாங்கும் நேரத்தில் <b>பிளாக் 59, B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்</b> வாருங்கள். காபியைக் கொண்டு வரும்போது WhatsApp இல் தெரிவிப்போம்; 5 நிமிடம் காத்திருந்த பிறகு, கோப்பையில் உங்கள் பெயரை எழுதி பெஞ்சில் வைத்துவிடுவோம்.",
  sendBtn:"ஆர்டரை அனுப்பு", copy:"ஆர்டரை நகலெடு", newOrder:"புதிய ஆர்டர்",
  sH:"நீங்கள் ரகசியத்தைக் கண்டுபிடித்தீர்கள்!", slacker:"சோம்பேறி", sCap:"எங்கள் சோம்பேறி, மிக முக்கியமான போன் இடைவேளையில்.", alsoHim:"இதுவும் அவன்தான்", sLink:"ரகசிய இணைப்பு", close:"மூடு",
  hot:"சூடான", iced:"ஐஸ்", add:n=>`${n} சேர்`, empty:"இன்னும் எதுவும் இல்லை. சேர்க்க ஒரு பானத்தைத் தட்டுங்கள்.", less:"ஒன்று குறை", more:"ஒன்று கூட்டு",
@@ -718,7 +718,7 @@ $("f").addEventListener("submit", e => {
   placedAt = new Date();
   const code = "C59-" + String(placedAt.getHours()).padStart(2,"0") + String(placedAt.getMinutes()).padStart(2,"0") + "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)];
   const amt = money(total());
-  summary = [`Cafe 59 order ${code}`, `Name: ${name}`, how==="Deliver" ? `Deliver to: ${spot}` : "Self collect at Blk 59 outside the B1 lobby, by the bench (wait 5 min, then leave on bench with name)", `Pick-up: ${whenText(true)}`,
+  summary = [`Cafe 59 order ${code}`, `Name: ${name}`, how==="Deliver" ? `Deliver to: ${spot}` : "Self collect at Blk 59 outside the B1 lobby, by the bench (WhatsApp when heading down, wait 5 min, then leave on bench with name on cup)", `Pick-up: ${whenText(true)}`,
     ...cart.map(l => `${l.qty} × ${lineName(l, true)} — ${money(l.price*l.qty)}`),
     tip ? `Tip: ${money(tip)}` : "", `Total: ${amt}`, note?`Note: ${note}`:"", `Customer says paid by PayNow, reference ${code}. Payment screenshot attached next. Check payment before making.`].filter(Boolean).join("\n");
   $("code").textContent = $("code2").textContent = $("code3").textContent = code;
