@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cafe 59 orders</title>
-<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot espresso drinks, or a hand-brewed filter coffee from three single-origin beans, each with tasting notes that open on a tap, adjust quantities, collect at a bench by the lobby, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
+<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot espresso drinks, or a hand-brewed filter coffee from two single-origin beans, each with tasting notes that open on a tap, adjust quantities, collect at a bench by the lobby, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -217,7 +217,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.19 (20 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.20 (20 Dec 2026)</span>
   </div>
 </footer>
 
@@ -509,12 +509,6 @@ const DRINKS = [
 ];
 const choice = {americano:"Hot", latte:"Hot"};
 const BEANS = [
-  {id:"s4", name:"S4 Yunnan Natural", price:7, notes:{
-    en:["Red wine, tropical fruits, sweet & low acidity","Catimor · Medium light roast · Baoshan, Yunnan"],
-    zh:["红酒、热带水果、高甜感、低酸质","卡迪姆 · 浅中烘焙 · 云南保山"],
-    ja:["赤ワイン、トロピカルフルーツ、甘みが強く酸味は控えめ","カティモール · 中浅煎り · 雲南 保山"],
-    ko:["레드와인, 열대과일, 높은 단맛, 낮은 산미","카티모르 · 미디엄 라이트 로스트 · 윈난 바오산"],
-    ta:["ரெட் ஒயின், வெப்பமண்டலப் பழங்கள், அதிக இனிப்பு, குறைந்த புளிப்பு","Catimor · நடுத்தர-லேசான வறுப்பு · யுன்னான், சீனா"]}},
   {id:"s20", name:"S20 El Salvador Washed", price:8, notes:{
     en:["Cinnamon, tangerine, maple syrup, lemony & bittersweet","Pacamara SHG+ · Medium dark roast · Santa Ana"],
     zh:["肉桂、橘子、枫糖、柠檬酸、甜中带微苦","帕卡马拉 · 中深焙 · 萨尔瓦多圣安娜"],
@@ -530,7 +524,7 @@ const BEANS = [
 ];
 const bNotes = x => x.notes[lang] || x.notes.en;
 const openNotes = new Set();
-let bean = "s4";
+let bean = "s20";
 let cart = [];
 let how = "Self collect";
 const $ = id => document.getElementById(id);
