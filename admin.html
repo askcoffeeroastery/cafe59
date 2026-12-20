@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cafe 59 owner page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#1a110c);--card:light-dark(#fff,#261912);--ink:light-dark(#2a1a12,#f6ece2);--soft:light-dark(#7a6253,#c4ab99);--brew:#3b2418;--foam:#f3e3cf;--red:#e0442b;--ok:light-dark(#1f7a3d,#6fd08f);--line:light-dark(#eadccd,#3d2a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+header{background:var(--brew);color:var(--foam);padding:20px max(5vw,16px)}
+header h1{font:400 clamp(32px,6vw,44px)/1.05 "Gochi Hand",cursive;margin:0}
+header h1 b{color:var(--red);font-weight:400}
+header p{margin:4px 0 0;color:#d8c2ac}
+main{max-width:900px;margin:0 auto;padding:20px max(4vw,16px);display:grid;gap:18px}
+section{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+h2{font:400 30px/1.1 "Gochi Hand",cursive;margin:0 0 10px}
+h3{margin:0;font-size:18px}
+p.help{color:var(--soft);margin:0 0 12px;font-size:15px}
+label{font-weight:600}
+input,textarea,select{font:16px Nunito,sans-serif;padding:9px 11px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=checkbox]{width:22px;height:22px;padding:0;flex:none;accent-color:var(--red)}
+textarea{resize:vertical}
+button{font:inherit;font-weight:800;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0 14px}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button.small{min-height:36px;font-size:14px;padding:0 10px}
+button.danger{color:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grow{flex:1 1 200px}
+.hours{display:grid;gap:8px}
+.hours .day{display:grid;grid-template-columns:minmax(0,5.5em) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.hours .day.off input[type=time]{opacity:.4}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:99px;padding:2px 4px 2px 12px;margin:0 6px 6px 0}
+.item{border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;margin-bottom:12px}
+.item.off{opacity:.6}
+.f{display:grid;gap:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.opt{border:2px dashed var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
+.tag{font-size:13px;color:var(--soft)}
+.check{display:flex;align-items:center;gap:8px;font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--brew);color:var(--foam);padding:12px max(4vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar .msg{flex:1 1 200px;font-weight:600}
+.msg.ok{color:#8fe3a8}.msg.err{color:#ffb4a6}
+#keyBox code{background:var(--bg);padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}
+ol{padding-left:22px;margin:6px 0}
+@media(max-width:520px){.hours .day{grid-template-columns:minmax(0,1fr) auto;}.hours .day .t{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}}
+@media(min-width:521px){.hours .day .t{display:contents}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cafe <b>59</b> owner page</h1>
+  <p>Change opening days and hours, the menu, prices and add-ons. Press Save and the ordering page updates in about a minute.</p>
+</header>
+<main>
+  <section id="keyBox">
+    <h2>Connect to GitHub</h2>
+    <p class="help">Saving needs a GitHub key that can only change the cafe59 repository. It stays on this device only and is never put on the website.</p>
+    <div class="row">
+      <input class="grow" id="key" type="password" autocomplete="off" placeholder="Paste your GitHub key (starts with github_pat_)">
+      <button class="primary" id="connect" type="button">Connect</button>
+      <button id="forget" type="button" hidden>Forget key</button>
+    </div>
+    <p class="help" id="keyStatus" style="margin:10px 0 0"></p>
+    <details>
+      <summary><b>How to make the key (once)</b></summary>
+      <ol>
+        <li>On github.com, open your profile picture → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Name: <code>Cafe 59 owner page</code>. Expiration: pick the longest you're comfortable with.</li>
+        <li>Repository access: <b>Only select repositories</b> → <code>askcoffeeroastery/cafe59</code>.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Leave everything else as it is.</li>
+        <li>Generate, copy the key, paste it above and press Connect. Don't share it with anyone or paste it in a chat.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section>
+    <h2>Taking orders</h2>
+    <label class="check"><input type="checkbox" id="paused"> Pause all orders (customers can look but not order)</label>
+    <div class="f" style="margin-top:10px"><label for="pausedMessage">Message to show while paused (optional)</label>
+      <input id="pausedMessage" placeholder="e.g. We're on holiday until 2 Jan!"></div>
+  </section>
+
+  <section>
+    <h2>Opening days and hours</h2>
+    <p class="help">Tick the days you're open. Customers can pick a pick-up time every 15 minutes, from opening time until 15 minutes before closing.</p>
+    <div class="hours" id="hours"></div>
+  </section>
+
+  <section>
+    <h2>Closed dates</h2>
+    <p class="help">Days off, like holidays or exams. Customers can't pre-order for these dates.</p>
+    <div class="row"><input class="grow" type="date" id="newDate"><button type="button" id="addDate">Add date</button></div>
+    <div id="dates" style="margin-top:10px"></div>
+  </section>
+
+  <section>
+    <h2>Menu</h2>
+    <p class="help">Edit names, descriptions and prices. Items with <b>choices</b> (like filter coffee beans) use each choice's price. Turn off "On the menu" to hide something without deleting it. If you edit the English name or description, other languages show your English text until Claude translates it again.</p>
+    <div id="items"></div>
+    <button type="button" id="addItem">+ Add a new item</button>
+  </section>
+
+  <section>
+    <h2>Add-ons</h2>
+    <p class="help">Extras customers can tick when they add a drink, like oat milk or an extra shot. Choose which drinks each add-on is offered with.</p>
+    <div id="addons"></div>
+    <button type="button" id="addAddon">+ Add an add-on</button>
+  </section>
+</main>
+
+<div class="bar">
+  <span class="msg" id="msg">Loading the current menu…</span>
+  <button type="button" id="undo" disabled>Undo changes</button>
+  <button type="button" class="primary" id="save" disabled>Save to website</button>
+</div>
+
+<script>
+{
+const OWNER = "askcoffeeroastery", REPO = "cafe59", PATH = "menu.json";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
+const DAYS = [["mon","Monday"],["tue","Tuesday"],["wed","Wednesday"],["thu","Thursday"],["fri","Friday"],["sat","Saturday"],["sun","Sunday"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let M = null, saved = "", sha = null, key = "";
+try{ key = localStorage.getItem("cafe59-gh-key") || ""; }catch(e){}
+
+const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const slug = s => (String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item") + "-" + Math.random().toString(36).slice(2, 6);
+const dirty = () => M && JSON.stringify(M) !== saved;
+
+function msg(t, kind){ $("msg").textContent = t; $("msg").className = "msg" + (kind ? " " + kind : ""); }
+function refreshBar(){
+  $("save").disabled = !key || !sha || !dirty();
+  $("undo").disabled = !dirty();
+  if(M && dirty()) msg(key && sha ? "You have unsaved changes." : "Connect your GitHub key to save these changes.");
+}
+
+async function loadMenu(){
+  if(key){
+    try{
+      const r = await fetch(API + "?ref=main&t=" + Date.now(), {headers:{Authorization:"Bearer " + key, Accept:"application/vnd.github+json"}, cache:"no-store"});
+      if(r.status === 401 || r.status === 403){ throw new Error("GitHub didn't accept this key. Check it has Contents: Read and write for cafe59."); }
+      if(r.status === 404){ throw new Error("Couldn't find menu.json. Check the key is for askcoffeeroastery/cafe59."); }
+      if(!r.ok) throw new Error("GitHub error " + r.status);
+      const j = await r.json(); sha = j.sha; M = JSON.parse(unb64(j.content));
+      $("keyStatus").textContent = "Connected. You can save changes from this device.";
+      $("forget").hidden = false;
+    }catch(e){ sha = null; $("keyStatus").textContent = e.message; }
+  }
+  if(!M){
+    try{ const r = await fetch("menu.json?t=" + Date.now(), {cache:"no-store"}); if(r.ok) M = await r.json(); }catch(e){}
+  }
+  if(!M){ msg("Couldn't load the menu. Check your internet and refresh.", "err"); return; }
+  normalize(); saved = JSON.stringify(M); render();
+  msg(sha ? "Menu loaded. Make your changes, then press Save." : "Menu loaded (view only). Connect your GitHub key to save.");
+  refreshBar();
+}
+function normalize(){
+  M.hours = M.hours || {}; for(const [k] of DAYS) M.hours[k] = M.hours[k] || {open:false, from:"08:30", to:"12:00"};
+  M.closedDates = M.closedDates || []; M.items = M.items || []; M.addons = M.addons || [];
+  for(const it of M.items){ it.options = it.options || []; if(it.available === undefined) it.available = true; }
+}
+
+function render(){
+  $("paused").checked = !!M.paused; $("pausedMessage").value = M.pausedMessage || "";
+  $("hours").innerHTML = DAYS.map(([k, n]) => { const h = M.hours[k]; return `
+    <div class="day${h.open ? "" : " off"}"><b>${n}</b><label class="check"><input type="checkbox" data-h="${k}" data-f="open"${h.open ? " checked" : ""}> Open</label>
+      <span class="t"><input type="time" step="900" data-h="${k}" data-f="from" value="${esc(h.from)}" aria-label="${n} opens"><span>to</span><input type="time" step="900" data-h="${k}" data-f="to" value="${esc(h.to)}" aria-label="${n} closes"></span></div>`; }).join("");
+  const today = new Date(Date.now() + 8*3600e3).toISOString().slice(0,10);
+  M.closedDates.sort();
+  $("dates").innerHTML = M.closedDates.length ? M.closedDates.map((d, i) => `<span class="chip">${esc(new Date(d + "T00:00:00Z").toLocaleDateString("en-SG", {weekday:"short", day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}))}${d < today ? " (past)" : ""}<button class="small danger" type="button" data-deldate="${i}" aria-label="Remove ${esc(d)}">✕</button></span>`).join("") : `<p class="help" style="margin:0">No closed dates.</p>`;
+  $("items").innerHTML = M.items.map((it, i) => `
+    <div class="item${it.available ? "" : " off"}">
+      <div class="row"><h3 class="grow">${esc(it.name || "New item")}</h3>
+        <label class="check"><input type="checkbox" data-i="${i}" data-f="available"${it.available ? " checked" : ""}> On the menu</label></div>
+      <div class="two">
+        <div class="f"><label for="n${i}">Name</label><input id="n${i}" data-i="${i}" data-f="name" value="${esc(it.name)}"></div>
+        ${it.options.length ? `<div class="f"><span class="tag">Price comes from each choice below.</span></div>` : `<div class="f"><label for="p${i}">Price ($)</label><input id="p${i}" type="number" min="0" step="0.1" inputmode="decimal" data-i="${i}" data-f="price" value="${esc(it.price)}"></div>`}
+      </div>
+      <div class="f"><label for="d${i}">Description</label><textarea id="d${i}" rows="2" data-i="${i}" data-f="desc">${esc(it.desc)}</textarea></div>
+      ${it.options.length ? `<b>Choices</b>` : ""}
+      ${it.options.map((o, j) => `
+        <div class="opt">
+          <div class="row"><b class="grow">${esc(o.name || "New choice")}</b><label class="check"><input type="checkbox" data-i="${i}" data-o="${j}" data-f="available"${o.available !== false ? " checked" : ""}> Available</label></div>
+          <div class="two">
+            <div class="f"><label for="on${i}-${j}">Choice name</label><input id="on${i}-${j}" data-i="${i}" data-o="${j}" data-f="name" value="${esc(o.name)}"></div>
+            <div class="f"><label for="op${i}-${j}">Price ($)</label><input id="op${i}-${j}" type="number" min="0" step="0.1" inputmode="decimal" data-i="${i}" data-o="${j}" data-f="price" value="${esc(o.price)}"></div>
+          </div>
+          <div class="f"><label for="ot${i}-${j}">Tasting notes (optional)</label><input id="ot${i}-${j}" data-i="${i}" data-o="${j}" data-f="notes" value="${esc(o.notes)}"></div>
+          <div class="f"><label for="od${i}-${j}">Details (optional, e.g. variety · roast · region)</label><input id="od${i}-${j}" data-i="${i}" data-o="${j}" data-f="detail" value="${esc(o.detail)}"></div>
+          <div class="row"><button class="small" type="button" data-mvo="${i}/${j}/-1"${j ? "" : " disabled"}>↑ Up</button><button class="small" type="button" data-mvo="${i}/${j}/1"${j < it.options.length-1 ? "" : " disabled"}>↓ Down</button><button class="small danger" type="button" data-delo="${i}/${j}">Delete choice</button></div>
+        </div>`).join("")}
+      <div class="row">
+        <button class="small" type="button" data-addo="${i}">+ Add a choice</button>
+        <button class="small" type="button" data-mvi="${i}/-1"${i ? "" : " disabled"}>↑ Move up</button>
+        <button class="small" type="button" data-mvi="${i}/1"${i < M.items.length-1 ? "" : " disabled"}>↓ Move down</button>
+        <button class="small danger" type="button" data-deli="${i}">Delete item</button>
+      </div>
+    </div>`).join("") || `<p class="help">No items yet.</p>`;
+  $("addons").innerHTML = M.addons.map((a, i) => `
+    <div class="item${a.available !== false ? "" : " off"}">
+      <div class="row"><h3 class="grow">${esc(a.name || "New add-on")}</h3><label class="check"><input type="checkbox" data-a="${i}" data-f="available"${a.available !== false ? " checked" : ""}> Available</label></div>
+      <div class="two">
+        <div class="f"><label for="an${i}">Name</label><input id="an${i}" data-a="${i}" data-f="name" value="${esc(a.name)}" placeholder="e.g. Oat milk"></div>
+        <div class="f"><label for="ap${i}">Extra price ($)</label><input id="ap${i}" type="number" min="0" step="0.1" inputmode="decimal" data-a="${i}" data-f="price" value="${esc(a.price)}"></div>
+      </div>
+      <div><b>Offer with:</b><div class="row" style="margin-top:6px">${M.items.map(it => `<label class="check"><input type="checkbox" data-a="${i}" data-for="${esc(it.id)}"${(a.items || []).includes(it.id) ? " checked" : ""}> ${esc(it.name)}</label>`).join("")}</div></div>
+      <div class="row"><button class="small danger" type="button" data-dela="${i}">Delete add-on</button></div>
+    </div>`).join("") || `<p class="help">No add-ons yet.</p>`;
+}
+
+// Edits
+document.addEventListener("input", e => {
+  const t = e.target; if(!M) return;
+  if(t.id === "pausedMessage"){ M.pausedMessage = t.value; }
+  else if(t.dataset.h){ const h = M.hours[t.dataset.h]; if(t.dataset.f === "open"){ h.open = t.checked; t.closest(".day").classList.toggle("off", !t.checked); } else h[t.dataset.f] = t.value; }
+  else if(t.dataset.i !== undefined && t.dataset.o !== undefined){
+    const o = M.items[+t.dataset.i].options[+t.dataset.o], f = t.dataset.f;
+    if(f === "available") o.available = t.checked; else if(f === "price") o.price = t.value === "" ? "" : Number(t.value); else { o[f] = t.value; if(f === "notes" || f === "detail") delete o.i18n; }
+  }
+  else if(t.dataset.i !== undefined){
+    const it = M.items[+t.dataset.i], f = t.dataset.f;
+    if(f === "available"){ it.available = t.checked; t.closest(".item").classList.toggle("off", !t.checked); }
+    else if(f === "price") it.price = t.value === "" ? "" : Number(t.value);
+    else { it[f] = t.value; delete it.i18n; }
+  }
+  else if(t.dataset.a !== undefined){
+    const a = M.addons[+t.dataset.a];
+    if(t.dataset.for){ a.items = a.items || []; if(t.checked){ if(!a.items.includes(t.dataset.for)) a.items.push(t.dataset.for); } else a.items = a.items.filter(x => x !== t.dataset.for); }
+    else if(t.dataset.f === "available"){ a.available = t.checked; t.closest(".item").classList.toggle("off", !t.checked); }
+    else if(t.dataset.f === "price") a.price = t.value === "" ? "" : Number(t.value);
+    else a[t.dataset.f] = t.value;
+  }
+  refreshBar();
+});
+document.addEventListener("change", e => { if(e.target.id === "paused"){ M.paused = e.target.checked; refreshBar(); } });
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b || !M) return;
+  const d = b.dataset; let changed = true;
+  if(b.id === "addDate"){ const v = $("newDate").value; if(v && !M.closedDates.includes(v)) M.closedDates.push(v); $("newDate").value = ""; }
+  else if(d.deldate !== undefined) M.closedDates.splice(+d.deldate, 1);
+  else if(b.id === "addItem") M.items.push({id:slug("item"), name:"", desc:"", price:0, color:"#3b2418", available:true, options:[]});
+  else if(d.deli !== undefined){ const it = M.items[+d.deli]; if(!confirmDelete(b, `Delete ${it.name || "this item"}?`)) return; M.items.splice(+d.deli, 1); M.addons.forEach(a => a.items = (a.items || []).filter(x => x !== it.id)); }
+  else if(d.mvi){ const [i, s] = d.mvi.split("/").map(Number); const x = M.items.splice(i, 1)[0]; M.items.splice(i + s, 0, x); }
+  else if(d.addo !== undefined) M.items[+d.addo].options.push({id:slug("choice"), name:"", price:0, available:true, notes:"", detail:""});
+  else if(d.delo){ const [i, j] = d.delo.split("/").map(Number); if(!confirmDelete(b, "Delete this choice?")) return; M.items[i].options.splice(j, 1); }
+  else if(d.mvo){ const [i, j, s] = d.mvo.split("/").map(Number); const os = M.items[i].options; const x = os.splice(j, 1)[0]; os.splice(j + s, 0, x); }
+  else if(b.id === "addAddon") M.addons.push({id:slug("addon"), name:"", price:0, available:true, items:[]});
+  else if(d.dela !== undefined){ if(!confirmDelete(b, "Delete this add-on?")) return; M.addons.splice(+d.dela, 1); }
+  else changed = false;
+  if(changed){ render(); refreshBar(); }
+});
+// Two-tap delete (pop-up confirms don't work everywhere)
+function confirmDelete(b, text){
+  if(b.dataset.armed){ return true; }
+  b.dataset.armed = "1"; const old = b.textContent; b.textContent = "Tap again to delete";
+  setTimeout(() => { if(b.isConnected){ delete b.dataset.armed; b.textContent = old; } }, 3000);
+  return false;
+}
+
+function problems(){
+  const p = [];
+  for(const [k, n] of DAYS){ const h = M.hours[k]; if(h.open && !(h.from < h.to)) p.push(`${n}: closing time must be after opening time.`); }
+  M.items.forEach(it => {
+    if(!String(it.name).trim()) p.push("An item has no name.");
+    if(!it.options.length && !(Number(it.price) > 0)) p.push(`${it.name || "An item"} needs a price.`);
+    it.options.forEach(o => { if(!String(o.name).trim()) p.push(`${it.name}: a choice has no name.`); if(!(Number(o.price) > 0)) p.push(`${it.name}: ${o.name || "a choice"} needs a price.`); });
+  });
+  M.addons.forEach(a => { if(!String(a.name).trim()) p.push("An add-on has no name."); if(!(Number(a.price) >= 0) || a.price === "") p.push(`${a.name || "An add-on"} needs a price (0 is fine).`); });
+  return p;
+}
+
+$("save").addEventListener("click", async () => {
+  const p = problems(); if(p.length){ msg("Fix first: " + p[0], "err"); return; }
+  $("save").disabled = true; msg("Saving…");
+  try{
+    const body = JSON.stringify(M, null, 2) + "\n";
+    const r = await fetch(API, {method:"PUT", headers:{Authorization:"Bearer " + key, Accept:"application/vnd.github+json", "Content-Type":"application/json"},
+      body: JSON.stringify({message:"Update menu from owner page", content:b64(body), sha, branch:"main"})});
+    if(r.status === 409 || r.status === 422) throw new Error("The menu was changed somewhere else. Refresh this page and make your change again.");
+    if(!r.ok) throw new Error("GitHub said no (" + r.status + "). Check your key.");
+    const j = await r.json(); sha = j.content.sha; saved = JSON.stringify(M);
+    msg("Saved! The ordering page updates in about a minute.", "ok");
+  }catch(e){ msg(e.message, "err"); }
+  refreshBar();
+});
+$("undo").addEventListener("click", () => { M = JSON.parse(saved); render(); refreshBar(); msg("Changes undone."); });
+$("connect").addEventListener("click", async () => {
+  key = $("key").value.trim(); if(!key) return;
+  try{ localStorage.setItem("cafe59-gh-key", key); }catch(e){}
+  $("key").value = ""; M = null; await loadMenu();
+});
+$("forget").addEventListener("click", () => { try{ localStorage.removeItem("cafe59-gh-key"); }catch(e){} key = ""; sha = null; $("forget").hidden = true; $("keyStatus").textContent = "Key removed from this device."; refreshBar(); });
+window.addEventListener("beforeunload", e => { if(dirty()){ e.preventDefault(); e.returnValue = ""; } });
+loadMenu();
+}
+</script>
+</body>
+</html>

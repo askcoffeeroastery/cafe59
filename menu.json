@@ -1,0 +1,32 @@
+{
+  "paused": false,
+  "pausedMessage": "",
+  "slotMinutes": 15,
+  "hours": {
+    "mon": {"open": true, "from": "08:30", "to": "12:00"},
+    "tue": {"open": true, "from": "08:30", "to": "12:00"},
+    "wed": {"open": true, "from": "08:30", "to": "12:00"},
+    "thu": {"open": true, "from": "08:30", "to": "12:00"},
+    "fri": {"open": true, "from": "08:30", "to": "12:00"},
+    "sat": {"open": true, "from": "08:30", "to": "12:00"},
+    "sun": {"open": true, "from": "08:30", "to": "12:00"}
+  },
+  "closedDates": [],
+  "items": [
+    {"id": "americano", "name": "Americano", "desc": "Espresso and water, smooth and strong", "price": 5, "color": "#2a170e", "available": true, "options": [],
+     "i18n": {"zh": ["美式咖啡", "浓缩咖啡加水，顺滑浓郁"], "ja": ["アメリカーノ", "エスプレッソをお湯で割った、なめらかで力強い一杯"], "ko": ["아메리카노", "에스프레소에 물을 더한 부드럽고 진한 커피"], "ta": ["அமெரிக்கானோ", "எஸ்பிரெசோவும் தண்ணீரும், மென்மையாகவும் அடர்த்தியாகவும்"]}},
+    {"id": "latte", "name": "Latte", "desc": "Espresso with lots of creamy milk", "price": 6, "color": "#b98a5e", "available": true, "options": [],
+     "i18n": {"zh": ["拿铁", "浓缩咖啡加上大量香滑牛奶"], "ja": ["ラテ", "エスプレッソにクリーミーなミルクをたっぷり"], "ko": ["라떼", "에스프레소에 부드러운 우유를 듬뿍"], "ta": ["லாட்டே", "நிறைய கிரீமியான பாலுடன் எஸ்பிரெசோ"]}},
+    {"id": "filter", "name": "Filter coffee", "desc": "Pick your beans: we grind them specially for every cup, then brew it slowly by hand.", "price": 0, "color": "#4a2a1a", "available": true,
+     "i18n": {"zh": ["手冲咖啡", "选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。"], "ja": ["フィルターコーヒー", "豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。"], "ko": ["필터 커피", "원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요."], "ta": ["ஃபில்டர் காபி", "உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்."]},
+     "options": [
+       {"id": "s19", "name": "S19 Ethiopia Yirgacheffe Geisha Natural", "price": 9, "available": true,
+        "notes": "Jasmine, cherry, strawberry, lemongrass, peach, grapes", "detail": "Gesha · Light roast · Yirgacheffe",
+        "i18n": {"zh": ["茉莉花香、樱桃、草莓、柠檬草、桃子、葡萄", "瑰夏 · 浅焙 · 埃塞俄比亚耶加雪菲"], "ja": ["ジャスミン、チェリー、いちご、レモングラス、桃、ぶどう", "ゲイシャ · 浅煎り · イルガチェフェ"], "ko": ["재스민, 체리, 딸기, 레몬그라스, 복숭아, 포도", "게이샤 · 라이트 로스트 · 예가체프"], "ta": ["மல்லிகை, செர்ரி, ஸ்ட்ராபெர்ரி, எலுமிச்சைப் புல், பீச், திராட்சை", "Gesha · லேசான வறுப்பு · யிர்காசெஃபே"]}},
+       {"id": "s20", "name": "S20 El Salvador Washed", "price": 8, "available": true,
+        "notes": "Cinnamon, tangerine, maple syrup, lemony & bittersweet", "detail": "Pacamara SHG+ · Medium dark roast · Santa Ana",
+        "i18n": {"zh": ["肉桂、橘子、枫糖、柠檬酸、甜中带微苦", "帕卡马拉 · 中深焙 · 萨尔瓦多圣安娜"], "ja": ["シナモン、みかん、メープルシロップ、レモンのような酸味、ほろ苦い甘さ", "パカマラ SHG+ · 中深煎り · サンタアナ"], "ko": ["시나몬, 귤, 메이플 시럽, 레몬 같은 산미, 달콤쌉싸름함", "파카마라 SHG+ · 미디엄 다크 로스트 · 산타아나"], "ta": ["இலவங்கப்பட்டை, ஆரஞ்சு, மேப்பிள் சிரப், எலுமிச்சைப் புளிப்பு, இனிப்பும் லேசான கசப்பும்", "Pacamara SHG+ · நடுத்தர-அடர் வறுப்பு · சாண்டா அனா"]}}
+     ]}
+  ],
+  "addons": []
+}
