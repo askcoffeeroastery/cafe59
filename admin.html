@@ -51,6 +51,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .msg.ok{color:#8fe3a8}.msg.err{color:#ffb4a6}
 #keyBox code{background:var(--bg);padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}
 ol{padding-left:22px;margin:6px 0}
+#verList li{margin-bottom:8px}
+#verNum{color:var(--red)}
 @media(max-width:520px){.hours .day{grid-template-columns:minmax(0,1fr) auto;}.hours .day .t{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}}
 @media(min-width:521px){.hours .day .t{display:contents}}
 </style>
@@ -61,6 +63,15 @@ ol{padding-left:22px;margin:6px 0}
   <p>Change opening days and hours, the menu, prices and add-ons. Press Save and the ordering page updates in about a minute.</p>
 </header>
 <main>
+  <section id="verBox">
+    <h2>Website version <span id="verNum"></span></h2>
+    <p id="verNotes" style="margin:0"></p>
+    <details id="verMore" hidden style="margin-top:10px">
+      <summary><b>Earlier updates</b></summary>
+      <ul id="verList" style="padding-left:20px;margin:8px 0 0"></ul>
+    </details>
+  </section>
+
   <section id="keyBox">
     <h2>Connect to GitHub</h2>
     <p class="help">Saving needs a GitHub key that can only change the cafe59 repository. It stays on this device only and is never put on the website.</p>
@@ -301,6 +312,18 @@ $("connect").addEventListener("click", async () => {
   $("key").value = ""; M = null; await loadMenu();
 });
 $("forget").addEventListener("click", () => { try{ localStorage.removeItem("cafe59-gh-key"); }catch(e){} key = ""; sha = null; $("forget").hidden = true; $("keyStatus").textContent = "Key removed from this device."; refreshBar(); });
+// Version and update history
+const fmtD = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-SG", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
+fetch("changelog.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(log => {
+  if(!Array.isArray(log) || !log.length){ $("verBox").hidden = true; return; }
+  const [now, ...old] = log;
+  $("verNum").textContent = now.version;
+  $("verNotes").innerHTML = `<span class="tag">${esc(fmtD(now.date))}</span><br>${esc(now.notes)}`;
+  if(old.length){
+    $("verMore").hidden = false;
+    $("verList").innerHTML = old.map(x => `<li><b>${esc(x.version)}</b> <span class="tag">${esc(fmtD(x.date))}</span><br>${esc(x.notes)}</li>`).join("");
+  }
+}).catch(() => { $("verBox").hidden = true; });
 window.addEventListener("beforeunload", e => { if(dirty()){ e.preventDefault(); e.returnValue = ""; } });
 loadMenu();
 }

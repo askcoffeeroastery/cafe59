@@ -1,0 +1,137 @@
+[
+ {
+  "version": "1.26",
+  "date": "2026-12-20",
+  "notes": "Version number now shows on the owner page, with what changed in each update. Older updates are folded away."
+ },
+ {
+  "version": "1.25",
+  "date": "2026-12-20",
+  "notes": "Order note hint changed to “Make it hotter, less hot, less milk” (no sugar), in all 5 languages."
+ },
+ {
+  "version": "1.24",
+  "date": "2026-12-20",
+  "notes": "New pick-up rule: we WhatsApp when bringing the coffee down, wait 5 minutes, then leave it on the bench with the name on the cup."
+ },
+ {
+  "version": "1.23",
+  "date": "2026-12-20",
+  "notes": "Owner page added. Menu, prices, choices, add-ons, opening days and hours, closed dates and pause now live in menu.json. Customers pick a pick-up day and a 15-minute time slot. Text shrinks to fit its box."
+ },
+ {
+  "version": "1.22",
+  "date": "2026-12-20",
+  "notes": "Fixed drink names spilling out of their cards on phones."
+ },
+ {
+  "version": "1.21",
+  "date": "2026-12-20",
+  "notes": "Filter coffee beans sorted: S19, then S20."
+ },
+ {
+  "version": "1.20",
+  "date": "2026-12-20",
+  "notes": "S4 Yunnan removed from filter coffee."
+ },
+ {
+  "version": "1.19",
+  "date": "2026-12-20",
+  "notes": "Delivery and its $0.50 fee removed; self collect at the B1 bench only."
+ },
+ {
+  "version": "1.18",
+  "date": "2026-12-20",
+  "notes": "Tap-to-open tasting notes for each filter coffee bean, from the Canva bean labels."
+ },
+ {
+  "version": "1.17",
+  "date": "2026-12-20",
+  "notes": "Hot drinks only. Mocha removed. Filter coffee added with bean choices."
+ },
+ {
+  "version": "1.16",
+  "date": "2026-12-13",
+  "notes": "Language picker: English, 中文, 日本語, 한국어, தமிழ். Page put online at askcoffeeroastery.github.io/cafe59 (20 Dec)."
+ },
+ {
+  "version": "1.15",
+  "date": "2026-12-13",
+  "notes": "English / Chinese switch."
+ },
+ {
+  "version": "1.14",
+  "date": "2026-12-13",
+  "notes": "Version number updates automatically with every change."
+ },
+ {
+  "version": "1.13",
+  "date": "2026-12-13",
+  "notes": "Instagram @cafe59normanton section."
+ },
+ {
+  "version": "1.12",
+  "date": "2026-12-13",
+  "notes": "Filter coffee “coming soon” card."
+ },
+ {
+  "version": "1.11",
+  "date": "2026-12-13",
+  "notes": "Unit number removed. Self collect moved to the B1 lobby bench."
+ },
+ {
+  "version": "1.10",
+  "date": "2026-12-13",
+  "notes": "Secret page: animated picture."
+ },
+ {
+  "version": "1.9",
+  "date": "2026-12-13",
+  "notes": "Secret page: second picture with an arrow."
+ },
+ {
+  "version": "1.8",
+  "date": "2026-12-13",
+  "notes": "New team photo at the top."
+ },
+ {
+  "version": "1.7",
+  "date": "2026-12-13",
+  "notes": "Hidden secret: tap the cup logo 5 times."
+ },
+ {
+  "version": "1.6",
+  "date": "2026-12-13",
+  "notes": "Reminder to check opening hours before ordering."
+ },
+ {
+  "version": "1.5",
+  "date": "2026-12-13",
+  "notes": "One delivery spot: outside the B1 lobby, by the bench."
+ },
+ {
+  "version": "1.4",
+  "date": "2026-12-13",
+  "notes": "Team photo with the espresso machine at the top."
+ },
+ {
+  "version": "1.3",
+  "date": "2026-12-13",
+  "notes": "Espresso machine photo at the top."
+ },
+ {
+  "version": "1.2",
+  "date": "2026-12-13",
+  "notes": "Pre-orders with a pick-up time."
+ },
+ {
+  "version": "1.1",
+  "date": "2026-12-13",
+  "notes": "Opening hours 8:30am–12pm with a live open/closed label."
+ },
+ {
+  "version": "1.0",
+  "date": "2026-12-13",
+  "notes": "First version: menu, PayNow QR, payment screenshot, WhatsApp order, tips, story, beans from ASK Coffee Roastery."
+ }
+]
