@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.28",
+  "date": "2026-12-20",
+  "notes": "Fixed the + and − quantity buttons. Add buttons now flash “✓ Added”, and phones show a “View order” bar with the item count and total."
+ },
+ {
   "version": "1.27",
   "date": "2026-12-20",
   "notes": "Send order now opens the WhatsApp app directly, with a backup “WhatsApp didn't open? Tap here” link."

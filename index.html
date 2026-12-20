@@ -46,7 +46,15 @@ h2{font-size:36px;margin-bottom:14px}
 .temp span{display:block;font-weight:600;font-size:14px}
 .add{font:inherit;font-weight:800;background:var(--red);color:#fff;border:0;border-radius:12px;min-height:48px;cursor:pointer;font-size:17px}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-aside{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:16px}
+aside{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:16px;scroll-margin-top:12px}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(4vw,12px) max(10px,env(safe-area-inset-bottom));background:var(--brew)}
+.cartbar button{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 17px Nunito,sans-serif;cursor:pointer}
+@media(min-width:861px){.cartbar{display:none!important}}
+.add.done{background:#1f7a3d}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pop .35s ease}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+body.hasbar{padding-bottom:76px}
 @media(max-width:860px){aside{position:static}}
 .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .line .n{font-weight:800}
@@ -160,7 +168,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <h2 data-i18n="pick">Pick your drink</h2>
       <div class="menu" id="menu"></div>
     </section>
-    <aside>
+    <aside id="orderBox">
       <h2 data-i18n="yourOrder">Your order</h2>
       <p class="hoursnote"><span data-i18n="hoursNote">Please check our opening hours before ordering: <b class=hrs></b>. Ordering outside these hours? Pick a pre-order day and time below.</span> <b id="status2"></b></p>
       <p class="warn" id="pausedMsg" hidden></p>
@@ -229,10 +237,11 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   </div>
 </section>
 
+<div class="cartbar" id="cartbar" hidden><button type="button" id="viewOrder"></button></div>
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.27 (20 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.28 (20 Dec 2026)</span>
   </div>
 </footer>
 
@@ -342,7 +351,7 @@ zh:{
  waAlt:"WhatsApp 没有打开？点这里", sendBtn:"发送订单", copy:"复制订单", newOrder:"新订单",
  sH:"你发现了秘密！", slacker:"偷懒王", sCap:"我们的偷懒王，正在进行非常重要的手机休息。", alsoHim:"也是他", sLink:"秘密链接", close:"关闭",
  hot:"热", iced:"冰", add:n=>`加入${n}`, empty:"还没有饮品。点一下饮品就能加入。", less:"减一杯", more:"加一杯",
- lTime:"取餐时间（每15分钟）", noSlots:"目前没有可选的取餐时间。", paused:"抱歉，我们暂时不接受订单。", addonsLbl:"加料", daily:"每天", noHours:"暂停营业", moreNotes:"风味描述", pickBean:"选择咖啡豆", addFilter:"加入手冲咖啡", soon:"即将推出", filterName:"手冲咖啡", filterDesc:"选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。",
+ lTime:"取餐时间（每15分钟）", noSlots:"目前没有可选的取餐时间。", paused:"抱歉，我们暂时不接受订单。", addonsLbl:"加料", daily:"每天", noHours:"暂停营业", added:"✓ 已加入", viewOrder:(n,t)=>`查看订单 · ${n}杯 · ${t}`, moreNotes:"风味描述", pickBean:"选择咖啡豆", addFilter:"加入手冲咖啡", soon:"即将推出", filterName:"手冲咖啡", filterDesc:"选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。",
  asap:"尽快（大约15分钟）", pre:(w,t)=>`预订：${w} ${t}`, today:"今天", tomorrow:"明天", ready:t=>`尽快，大约 ${t} 好`,
  errName:"请告诉我们你的名字。", errSpot:"请选择见面地点。",
  payH:"付款确认订单", thanks:"谢谢你！", shotAdd:"上传付款截图", shotAdded:"已上传截图 · 点击更换",
@@ -386,7 +395,7 @@ ja:{
  waAlt:"WhatsApp が開かない場合はこちら", sendBtn:"注文を送る", copy:"注文をコピー", newOrder:"新しい注文",
  sH:"秘密を見つけたね！", slacker:"サボり屋", sCap:"うちのサボり屋、とっても大事なスマホ休憩中。", alsoHim:"これも彼", sLink:"秘密のリンク", close:"閉じる",
  hot:"ホット", iced:"アイス", add:n=>`${n}を追加`, empty:"まだ何もありません。ドリンクをタップして追加してください。", less:"1つ減らす", more:"1つ増やす",
- lTime:"受け取り時間（15分ごと）", noSlots:"現在選べる受け取り時間がありません。", paused:"申し訳ありません、ただいま注文を受け付けていません。", addonsLbl:"追加オプション", daily:"毎日", noHours:"休業中", moreNotes:"テイスティングノート", pickBean:"豆を選ぶ", addFilter:"フィルターコーヒーを追加", soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。",
+ lTime:"受け取り時間（15分ごと）", noSlots:"現在選べる受け取り時間がありません。", paused:"申し訳ありません、ただいま注文を受け付けていません。", addonsLbl:"追加オプション", daily:"毎日", noHours:"休業中", added:"✓ 追加しました", viewOrder:(n,t)=>`注文を見る · ${n}点 · ${t}`, moreNotes:"テイスティングノート", pickBean:"豆を選ぶ", addFilter:"フィルターコーヒーを追加", soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。",
  asap:"できるだけ早く（約15分）", pre:(w,t)=>`予約：${w} ${t}`, today:"今日", tomorrow:"明日", ready:t=>`できるだけ早く、${t}ごろ完成`,
  errName:"お名前を入力してください。", errSpot:"待ち合わせ場所を選んでください。",
  payH:"お支払いで注文確定", thanks:"ありがとうございます！", shotAdd:"スクリーンショットを追加", shotAdded:"追加しました · タップで変更",
@@ -430,7 +439,7 @@ ko:{
  waAlt:"WhatsApp이 열리지 않나요? 여기를 누르세요", sendBtn:"주문 보내기", copy:"주문 복사", newOrder:"새 주문",
  sH:"비밀을 찾았어요!", slacker:"게으름뱅이", sCap:"우리 게으름뱅이, 아주 중요한 폰 휴식 중이에요.", alsoHim:"이것도 그 사람", sLink:"비밀 링크", close:"닫기",
  hot:"따뜻한", iced:"아이스", add:n=>`${n} 추가`, empty:"아직 아무것도 없어요. 음료를 눌러서 추가하세요.", less:"하나 빼기", more:"하나 더",
- lTime:"픽업 시간 (15분 간격)", noSlots:"지금 선택할 수 있는 픽업 시간이 없어요.", paused:"죄송해요, 지금은 주문을 받지 않아요.", addonsLbl:"추가 옵션", daily:"매일", noHours:"휴업 중", moreNotes:"테이스팅 노트", pickBean:"원두 선택", addFilter:"필터 커피 추가", soon:"곧 출시", filterName:"필터 커피", filterDesc:"원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요.",
+ lTime:"픽업 시간 (15분 간격)", noSlots:"지금 선택할 수 있는 픽업 시간이 없어요.", paused:"죄송해요, 지금은 주문을 받지 않아요.", addonsLbl:"추가 옵션", daily:"매일", noHours:"휴업 중", added:"✓ 추가됨", viewOrder:(n,t)=>`주문 보기 · ${n}개 · ${t}`, moreNotes:"테이스팅 노트", pickBean:"원두 선택", addFilter:"필터 커피 추가", soon:"곧 출시", filterName:"필터 커피", filterDesc:"원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요.",
  asap:"최대한 빨리 (약 15분)", pre:(w,t)=>`예약: ${w} ${t}`, today:"오늘", tomorrow:"내일", ready:t=>`최대한 빨리, ${t}쯤 준비 완료`,
  errName:"이름을 알려 주세요.", errSpot:"만나는 장소를 골라 주세요.",
  payH:"결제하고 주문 확정", thanks:"감사합니다!", shotAdd:"결제 스크린샷 추가", shotAdded:"추가 완료 · 눌러서 변경",
@@ -474,7 +483,7 @@ ta:{
  waAlt:"WhatsApp திறக்கவில்லையா? இங்கே தட்டுங்கள்", sendBtn:"ஆர்டரை அனுப்பு", copy:"ஆர்டரை நகலெடு", newOrder:"புதிய ஆர்டர்",
  sH:"நீங்கள் ரகசியத்தைக் கண்டுபிடித்தீர்கள்!", slacker:"சோம்பேறி", sCap:"எங்கள் சோம்பேறி, மிக முக்கியமான போன் இடைவேளையில்.", alsoHim:"இதுவும் அவன்தான்", sLink:"ரகசிய இணைப்பு", close:"மூடு",
  hot:"சூடான", iced:"ஐஸ்", add:n=>`${n} சேர்`, empty:"இன்னும் எதுவும் இல்லை. சேர்க்க ஒரு பானத்தைத் தட்டுங்கள்.", less:"ஒன்று குறை", more:"ஒன்று கூட்டு",
- lTime:"வாங்கும் நேரம் (ஒவ்வொரு 15 நிமிடமும்)", noSlots:"இப்போது வாங்கும் நேரம் எதுவும் இல்லை.", paused:"மன்னிக்கவும், இப்போது ஆர்டர்களை ஏற்கவில்லை.", addonsLbl:"கூடுதல் தேர்வுகள்", daily:"தினமும்", noHours:"தற்காலிகமாக மூடப்பட்டுள்ளது", moreNotes:"சுவைக் குறிப்புகள்", pickBean:"காபிக் கொட்டையைத் தேர்ந்தெடுங்கள்", addFilter:"ஃபில்டர் காபி சேர்", soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
+ lTime:"வாங்கும் நேரம் (ஒவ்வொரு 15 நிமிடமும்)", noSlots:"இப்போது வாங்கும் நேரம் எதுவும் இல்லை.", paused:"மன்னிக்கவும், இப்போது ஆர்டர்களை ஏற்கவில்லை.", addonsLbl:"கூடுதல் தேர்வுகள்", daily:"தினமும்", noHours:"தற்காலிகமாக மூடப்பட்டுள்ளது", added:"✓ சேர்க்கப்பட்டது", viewOrder:(n,t)=>`ஆர்டரைப் பார் · ${n} · ${t}`, moreNotes:"சுவைக் குறிப்புகள்", pickBean:"காபிக் கொட்டையைத் தேர்ந்தெடுங்கள்", addFilter:"ஃபில்டர் காபி சேர்", soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
  asap:"கூடிய விரைவில் (சுமார் 15 நிமிடம்)", pre:(w,t)=>`முன்பதிவு: ${w} ${t}`, today:"இன்று", tomorrow:"நாளை", ready:t=>`கூடிய விரைவில், சுமார் ${t} க்குத் தயார்`,
  errName:"உங்கள் பெயரைச் சொல்லுங்கள்.", errSpot:"சந்திக்கும் இடத்தைத் தேர்ந்தெடுங்கள்.",
  payH:"உறுதிசெய்ய பணம் செலுத்துங்கள்", thanks:"நன்றி!", shotAdd:"கட்டண ஸ்கிரீன்ஷாட்டைச் சேர்", shotAdded:"சேர்க்கப்பட்டது · மாற்ற தட்டுங்கள்",
@@ -485,7 +494,7 @@ ta:{
 },
 en:{
  hot:"Hot", iced:"Iced", add:n=>`Add ${n}`, empty:"Nothing yet. Tap a drink to add it.", less:"One less", more:"One more",
- paused:"Sorry, we're not taking orders right now.", addonsLbl:"Add-ons", daily:"Daily", noHours:"Closed for now", moreNotes:"Tasting notes", pickBean:"Choose your beans", addFilter:"Add filter coffee", soon:"Coming soon", filterName:"Filter coffee", filterDesc:"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.",
+ added:"✓ Added", viewOrder:(n,t)=>`View order · ${n} ${n===1?"item":"items"} · ${t}`, paused:"Sorry, we're not taking orders right now.", addonsLbl:"Add-ons", daily:"Daily", noHours:"Closed for now", moreNotes:"Tasting notes", pickBean:"Choose your beans", addFilter:"Add filter coffee", soon:"Coming soon", filterName:"Filter coffee", filterDesc:"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.",
  asap:"As soon as possible (about 15 min)", pre:(w,t)=>`Pre-order: ${w} ${t}`, today:"Today", tomorrow:"Tomorrow", ready:t=>`As soon as possible, ready about ${t}`,
  errName:"Please tell us your name.", errSpot:"Please pick where we should meet you.",
  payH:"Pay to confirm", thanks:"Thank you!", shotAdd:"Add payment screenshot", shotAdded:"Screenshot added · tap to change",
@@ -652,6 +661,9 @@ function drawCart(){
   $("feeLine").hidden = true;
   $("tipLine").hidden = !(cart.length && tip); $("tipAmt").textContent = money(tip);
   $("total").textContent = money(total());
+  const n = cart.reduce((s,l) => s + l.qty, 0);
+  $("cartbar").hidden = !n; document.body.classList.toggle("hasbar", !!n);
+  $("viewOrder").textContent = tr("viewOrder", n, money(total()));
   updateGo(); fitAll();
 }
 function updateGo(){ $("go").disabled = !cart.length || !!MENU.paused || !$("when").value; }
@@ -660,6 +672,7 @@ const spot = SPOTS[0];
 const drinksTotal = () => cart.reduce((s,l) => s + l.price*l.qty, 0);
 let tip = 0;
 const total = () => cart.length ? drinksTotal() + tip : 0;
+$("viewOrder").addEventListener("click", () => $("orderBox").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}));
 $("tips").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   tip = +b.dataset.t;
@@ -667,6 +680,13 @@ $("tips").addEventListener("click", e => {
   drawCart();
 });
 $("day").addEventListener("change", fillWhen);
+$("lines").addEventListener("click", e => {
+  const b = e.target.closest("button[data-q]"); if(!b) return;
+  const i = +b.dataset.q, l = cart[i]; if(!l) return;
+  l.qty += +b.dataset.s;
+  if(l.qty <= 0) cart.splice(i, 1);
+  drawCart();
+});
 $("when").addEventListener("change", updateGo);
 
 $("menu").addEventListener("toggle", e => {
@@ -690,6 +710,9 @@ $("menu").addEventListener("click", e => {
     const ex = cart.find(l => l.key===key);
     if(ex) ex.qty++; else cart.push({key, item:it.id, name:it.name, optName:o ? o.name : "", addonNames:ad.map(a => a.name), price, qty:1});
     drawCart();
+    const label = b.textContent; b.textContent = tr("added"); b.classList.add("done");
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = label; b.classList.remove("done"); fitAll(); }, 1200);
+    const bar = $("viewOrder"); bar.classList.remove("pop"); void bar.offsetWidth; bar.classList.add("pop");
   }
 });
 
