@@ -232,7 +232,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.26 (20 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.27 (20 Dec 2026)</span>
   </div>
 </footer>
 
@@ -270,9 +270,10 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <li id="pickStep" data-i18n="pickStep">Come to <b>Blk 59, outside the B1 lobby, by the bench</b> at your pick-up time. We'll WhatsApp you as we bring it down, wait 5 minutes, then leave it on the bench with your name on the cup.</li>
       </ol>
       <div class="row">
-        <a class="add ghost" id="wa" data-i18n="sendBtn" href="#" target="_blank" rel="noopener" style="background:var(--red);color:#fff;border:0">Send order</a>
+        <a class="add ghost" id="wa" data-i18n="sendBtn" href="#" style="background:var(--red);color:#fff;border:0">Send order</a>
         <button class="ghost" id="copy" data-i18n="copy" type="button">Copy order</button>
       </div>
+      <p style="margin:10px 0 0;font-size:15px"><a id="wa2" data-i18n="waAlt" href="#" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">WhatsApp didn't open? Tap here</a></p>
       <div class="row"><button class="ghost" id="done" data-i18n="newOrder" type="button">New order</button></div>
     </div>
   </div>
@@ -338,7 +339,7 @@ zh:{
  send1:"点击 <b>发送订单</b>，然后在同一个 WhatsApp 对话里把付款截图发给我们（8972 1678），我们就能开始了。",
  send2:'我们在账户里看到 <b id="code3">C59-000</b> 后，就会马上开始制作。',
  pickStep:"请在取餐时间到 <b>59座，B1大厅外，长椅旁</b>。我们拿咖啡下楼时会发 WhatsApp 通知你，等候5分钟后，会把咖啡放在长椅上，杯子上写着你的名字。",
- sendBtn:"发送订单", copy:"复制订单", newOrder:"新订单",
+ waAlt:"WhatsApp 没有打开？点这里", sendBtn:"发送订单", copy:"复制订单", newOrder:"新订单",
  sH:"你发现了秘密！", slacker:"偷懒王", sCap:"我们的偷懒王，正在进行非常重要的手机休息。", alsoHim:"也是他", sLink:"秘密链接", close:"关闭",
  hot:"热", iced:"冰", add:n=>`加入${n}`, empty:"还没有饮品。点一下饮品就能加入。", less:"减一杯", more:"加一杯",
  lTime:"取餐时间（每15分钟）", noSlots:"目前没有可选的取餐时间。", paused:"抱歉，我们暂时不接受订单。", addonsLbl:"加料", daily:"每天", noHours:"暂停营业", moreNotes:"风味描述", pickBean:"选择咖啡豆", addFilter:"加入手冲咖啡", soon:"即将推出", filterName:"手冲咖啡", filterDesc:"选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。",
@@ -382,7 +383,7 @@ ja:{
  send1:"<b>注文を送る</b> をタップして、同じ WhatsApp のチャット（8972 1678）でお支払いのスクリーンショットを送ってください。",
  send2:'口座で <b id="code3">C59-000</b> を確認したら、すぐに作り始めます。',
  pickStep:"受け取り時間に <b>59棟、B1ロビーの外、ベンチのそば</b> に来てください。コーヒーを持って下りるときに WhatsApp でお知らせし、5分間お待ちした後、カップにお名前を書いてベンチに置いておきます。",
- sendBtn:"注文を送る", copy:"注文をコピー", newOrder:"新しい注文",
+ waAlt:"WhatsApp が開かない場合はこちら", sendBtn:"注文を送る", copy:"注文をコピー", newOrder:"新しい注文",
  sH:"秘密を見つけたね！", slacker:"サボり屋", sCap:"うちのサボり屋、とっても大事なスマホ休憩中。", alsoHim:"これも彼", sLink:"秘密のリンク", close:"閉じる",
  hot:"ホット", iced:"アイス", add:n=>`${n}を追加`, empty:"まだ何もありません。ドリンクをタップして追加してください。", less:"1つ減らす", more:"1つ増やす",
  lTime:"受け取り時間（15分ごと）", noSlots:"現在選べる受け取り時間がありません。", paused:"申し訳ありません、ただいま注文を受け付けていません。", addonsLbl:"追加オプション", daily:"毎日", noHours:"休業中", moreNotes:"テイスティングノート", pickBean:"豆を選ぶ", addFilter:"フィルターコーヒーを追加", soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。",
@@ -426,7 +427,7 @@ ko:{
  send1:"<b>주문 보내기</b>를 누른 다음, 같은 WhatsApp 채팅(8972 1678)으로 결제 스크린샷을 보내 주세요.",
  send2:'계좌에서 <b id="code3">C59-000</b>이 확인되면 바로 만들기 시작해요.',
  pickStep:"픽업 시간에 <b>59동, B1 로비 밖, 벤치 옆</b>으로 와 주세요. 커피를 가지고 내려갈 때 WhatsApp으로 알려 드리고, 5분 기다린 뒤 컵에 이름을 써서 벤치 위에 놓아 둘게요.",
- sendBtn:"주문 보내기", copy:"주문 복사", newOrder:"새 주문",
+ waAlt:"WhatsApp이 열리지 않나요? 여기를 누르세요", sendBtn:"주문 보내기", copy:"주문 복사", newOrder:"새 주문",
  sH:"비밀을 찾았어요!", slacker:"게으름뱅이", sCap:"우리 게으름뱅이, 아주 중요한 폰 휴식 중이에요.", alsoHim:"이것도 그 사람", sLink:"비밀 링크", close:"닫기",
  hot:"따뜻한", iced:"아이스", add:n=>`${n} 추가`, empty:"아직 아무것도 없어요. 음료를 눌러서 추가하세요.", less:"하나 빼기", more:"하나 더",
  lTime:"픽업 시간 (15분 간격)", noSlots:"지금 선택할 수 있는 픽업 시간이 없어요.", paused:"죄송해요, 지금은 주문을 받지 않아요.", addonsLbl:"추가 옵션", daily:"매일", noHours:"휴업 중", moreNotes:"테이스팅 노트", pickBean:"원두 선택", addFilter:"필터 커피 추가", soon:"곧 출시", filterName:"필터 커피", filterDesc:"원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요.",
@@ -470,7 +471,7 @@ ta:{
  send1:"<b>ஆர்டரை அனுப்பு</b> என்பதைத் தட்டி, அதே WhatsApp உரையாடலில் (8972 1678) உங்கள் கட்டண ஸ்கிரீன்ஷாட்டை அனுப்புங்கள்.",
  send2:'எங்கள் கணக்கில் <b id="code3">C59-000</b> ஐப் பார்த்தவுடன் தயாரிக்கத் தொடங்குவோம்.',
  pickStep:"வாங்கும் நேரத்தில் <b>பிளாக் 59, B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்</b> வாருங்கள். காபியைக் கொண்டு வரும்போது WhatsApp இல் தெரிவிப்போம்; 5 நிமிடம் காத்திருந்த பிறகு, கோப்பையில் உங்கள் பெயரை எழுதி பெஞ்சில் வைத்துவிடுவோம்.",
- sendBtn:"ஆர்டரை அனுப்பு", copy:"ஆர்டரை நகலெடு", newOrder:"புதிய ஆர்டர்",
+ waAlt:"WhatsApp திறக்கவில்லையா? இங்கே தட்டுங்கள்", sendBtn:"ஆர்டரை அனுப்பு", copy:"ஆர்டரை நகலெடு", newOrder:"புதிய ஆர்டர்",
  sH:"நீங்கள் ரகசியத்தைக் கண்டுபிடித்தீர்கள்!", slacker:"சோம்பேறி", sCap:"எங்கள் சோம்பேறி, மிக முக்கியமான போன் இடைவேளையில்.", alsoHim:"இதுவும் அவன்தான்", sLink:"ரகசிய இணைப்பு", close:"மூடு",
  hot:"சூடான", iced:"ஐஸ்", add:n=>`${n} சேர்`, empty:"இன்னும் எதுவும் இல்லை. சேர்க்க ஒரு பானத்தைத் தட்டுங்கள்.", less:"ஒன்று குறை", more:"ஒன்று கூட்டு",
  lTime:"வாங்கும் நேரம் (ஒவ்வொரு 15 நிமிடமும்)", noSlots:"இப்போது வாங்கும் நேரம் எதுவும் இல்லை.", paused:"மன்னிக்கவும், இப்போது ஆர்டர்களை ஏற்கவில்லை.", addonsLbl:"கூடுதல் தேர்வுகள்", daily:"தினமும்", noHours:"தற்காலிகமாக மூடப்பட்டுள்ளது", moreNotes:"சுவைக் குறிப்புகள்", pickBean:"காபிக் கொட்டையைத் தேர்ந்தெடுங்கள்", addFilter:"ஃபில்டர் காபி சேர்", soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
@@ -515,7 +516,7 @@ function applyLang(){
 }
 
 // ---- Menu settings (menu.json; the owner page edits it) ----
-const DEFAULT_MENU = /*MENU*/{"paused":false,"pausedMessage":"","slotMinutes":15,"hours":{"mon":{"open":true,"from":"07:30","to":"12:00"},"tue":{"open":true,"from":"07:30","to":"12:00"},"wed":{"open":true,"from":"07:30","to":"12:00"},"thu":{"open":true,"from":"07:30","to":"12:00"},"fri":{"open":true,"from":"07:30","to":"12:00"},"sat":{"open":true,"from":"08:30","to":"12:00"},"sun":{"open":true,"from":"08:30","to":"13:00"}},"closedDates":[],"items":[{"id":"americano","name":"Americano","desc":"Espresso and water, smooth and strong","price":5,"color":"#2a170e","available":true,"options":[],"i18n":{"zh":["美式咖啡","浓缩咖啡加水，顺滑浓郁"],"ja":["アメリカーノ","エスプレッソをお湯で割った、なめらかで力強い一杯"],"ko":["아메리카노","에스프레소에 물을 더한 부드럽고 진한 커피"],"ta":["அமெரிக்கானோ","எஸ்பிரெசோவும் தண்ணீரும், மென்மையாகவும் அடர்த்தியாகவும்"]}},{"id":"latte","name":"Latte","desc":"Espresso with lots of creamy milk","price":6,"color":"#b98a5e","available":true,"options":[],"i18n":{"zh":["拿铁","浓缩咖啡加上大量香滑牛奶"],"ja":["ラテ","エスプレッソにクリーミーなミルクをたっぷり"],"ko":["라떼","에스프레소에 부드러운 우유를 듬뿍"],"ta":["லாட்டே","நிறைய கிரீமியான பாலுடன் எஸ்பிரெசோ"]}},{"id":"filter","name":"Filter coffee","desc":"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.","price":0,"color":"#4a2a1a","available":true,"i18n":{"zh":["手冲咖啡","选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。"],"ja":["フィルターコーヒー","豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。"],"ko":["필터 커피","원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요."],"ta":["ஃபில்டர் காபி","உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்."]},"options":[{"id":"s19","name":"S19 Ethiopia Yirgacheffe Geisha Natural","price":9,"available":true,"notes":"Jasmine, cherry, strawberry, lemongrass, peach, grapes","detail":"Gesha · Light roast · Yirgacheffe","i18n":{"zh":["茉莉花香、樱桃、草莓、柠檬草、桃子、葡萄","瑰夏 · 浅焙 · 埃塞俄比亚耶加雪菲"],"ja":["ジャスミン、チェリー、いちご、レモングラス、桃、ぶどう","ゲイシャ · 浅煎り · イルガチェフェ"],"ko":["재스민, 체리, 딸기, 레몬그라스, 복숭아, 포도","게이샤 · 라이트 로스트 · 예가체프"],"ta":["மல்லிகை, செர்ரி, ஸ்ட்ராபெர்ரி, எலுமிச்சைப் புல், பீச், திராட்சை","Gesha · லேசான வறுப்பு · யிர்காசெஃபே"]}},{"id":"s20","name":"S20 El Salvador Washed","price":8,"available":true,"notes":"Cinnamon, tangerine, maple syrup, lemony & bittersweet","detail":"Pacamara SHG+ · Medium dark roast · Santa Ana","i18n":{"zh":["肉桂、橘子、枫糖、柠檬酸、甜中带微苦","帕卡马拉 · 中深焙 · 萨尔瓦多圣安娜"],"ja":["シナモン、みかん、メープルシロップ、レモンのような酸味、ほろ苦い甘さ","パカマラ SHG+ · 中深煎り · サンタアナ"],"ko":["시나몬, 귤, 메이플 시럽, 레몬 같은 산미, 달콤쌉싸름함","파카마라 SHG+ · 미디엄 다크 로스트 · 산타아나"],"ta":["இலவங்கப்பட்டை, ஆரஞ்சு, மேப்பிள் சிரப், எலுமிச்சைப் புளிப்பு, இனிப்பும் லேசான கசப்பும்","Pacamara SHG+ · நடுத்தர-அடர் வறுப்பு · சாண்டா அனா"]}}]}],"addons":[]}/*END*/;
+const DEFAULT_MENU = /*MENU*/{"paused":false,"pausedMessage":"","slotMinutes":15,"hours":{"mon":{"open":true,"from":"07:30","to":"12:00"},"tue":{"open":true,"from":"07:30","to":"12:00"},"wed":{"open":true,"from":"07:30","to":"12:00"},"thu":{"open":true,"from":"07:30","to":"12:00"},"fri":{"open":true,"from":"07:30","to":"12:00"},"sat":{"open":true,"from":"08:30","to":"12:00"},"sun":{"open":true,"from":"08:30","to":"15:00"}},"closedDates":[],"items":[{"id":"americano","name":"Americano","desc":"Espresso and water, smooth and strong","price":5,"color":"#2a170e","available":true,"options":[],"i18n":{"zh":["美式咖啡","浓缩咖啡加水，顺滑浓郁"],"ja":["アメリカーノ","エスプレッソをお湯で割った、なめらかで力強い一杯"],"ko":["아메리카노","에스프레소에 물을 더한 부드럽고 진한 커피"],"ta":["அமெரிக்கானோ","எஸ்பிரெசோவும் தண்ணீரும், மென்மையாகவும் அடர்த்தியாகவும்"]}},{"id":"latte","name":"Latte","desc":"Espresso with lots of creamy milk","price":6,"color":"#b98a5e","available":true,"options":[],"i18n":{"zh":["拿铁","浓缩咖啡加上大量香滑牛奶"],"ja":["ラテ","エスプレッソにクリーミーなミルクをたっぷり"],"ko":["라떼","에스프레소에 부드러운 우유를 듬뿍"],"ta":["லாட்டே","நிறைய கிரீமியான பாலுடன் எஸ்பிரெசோ"]}},{"id":"filter","name":"Filter coffee","desc":"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.","price":0,"color":"#4a2a1a","available":true,"i18n":{"zh":["手冲咖啡","选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。"],"ja":["フィルターコーヒー","豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。"],"ko":["필터 커피","원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요."],"ta":["ஃபில்டர் காபி","உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்."]},"options":[{"id":"s19","name":"S19 Ethiopia Yirgacheffe Geisha Natural","price":9,"available":true,"notes":"Jasmine, cherry, strawberry, lemongrass, peach, grapes","detail":"Gesha · Light roast · Yirgacheffe","i18n":{"zh":["茉莉花香、樱桃、草莓、柠檬草、桃子、葡萄","瑰夏 · 浅焙 · 埃塞俄比亚耶加雪菲"],"ja":["ジャスミン、チェリー、いちご、レモングラス、桃、ぶどう","ゲイシャ · 浅煎り · イルガチェフェ"],"ko":["재스민, 체리, 딸기, 레몬그라스, 복숭아, 포도","게이샤 · 라이트 로스트 · 예가체프"],"ta":["மல்லிகை, செர்ரி, ஸ்ட்ராபெர்ரி, எலுமிச்சைப் புல், பீச், திராட்சை","Gesha · லேசான வறுப்பு · யிர்காசெஃபே"]}},{"id":"s20","name":"S20 El Salvador Washed","price":8,"available":true,"notes":"Cinnamon, tangerine, maple syrup, lemony & bittersweet","detail":"Pacamara SHG+ · Medium dark roast · Santa Ana","i18n":{"zh":["肉桂、橘子、枫糖、柠檬酸、甜中带微苦","帕卡马拉 · 中深焙 · 萨尔瓦多圣安娜"],"ja":["シナモン、みかん、メープルシロップ、レモンのような酸味、ほろ苦い甘さ","パカマラ SHG+ · 中深煎り · サンタアナ"],"ko":["시나몬, 귤, 메이플 시럽, 레몬 같은 산미, 달콤쌉싸름함","파카마라 SHG+ · 미디엄 다크 로스트 · 산타아나"],"ta":["இலவங்கப்பட்டை, ஆரஞ்சு, மேப்பிள் சிரப், எலுமிச்சைப் புளிப்பு, இனிப்பும் லேசான கசப்பும்","Pacamara SHG+ · நடுத்தர-அடர் வறுப்பு · சாண்டா அனா"]}}]}],"addons":[]}/*END*/;
 let MENU = DEFAULT_MENU;
 const TZ = "Asia/Singapore";
 const DAYS = ["mon","tue","wed","thu","fri","sat","sun"];
@@ -732,8 +733,12 @@ $("f").addEventListener("submit", e => {
   $("amt").textContent = $("amt2").textContent = amt;
   $("qr").innerHTML = PAYNOW_QR ? `<img alt="Cafe 59 PayNow QR code" src="${esc(PAYNOW_QR)}">` : tr("qrSoon");
   const wa = $("wa");
-  if(WHATSAPP){ wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(summary); wa.hidden = false; }
-  else wa.hidden = true;
+  if(WHATSAPP){
+    const txt = encodeURIComponent(summary);
+    wa.href = "whatsapp://send?phone=" + WHATSAPP + "&text=" + txt;   // opens the WhatsApp app directly
+    $("wa2").href = "https://wa.me/" + WHATSAPP + "?text=" + txt;      // backup through the web
+    wa.hidden = false;
+  } else wa.hidden = true;
   $("dlg").showModal();
 });
 $("shot").addEventListener("change", () => {

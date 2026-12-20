@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.27",
+  "date": "2026-12-20",
+  "notes": "Send order now opens the WhatsApp app directly, with a backup “WhatsApp didn't open? Tap here” link."
+ },
+ {
   "version": "1.26",
   "date": "2026-12-20",
   "notes": "Version number now shows on the owner page, with what changed in each update. Older updates are folded away."
