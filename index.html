@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cafe 59 orders</title>
-<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot or iced coffees (filter coffee is coming soon), adjust quantities, choose self collection or a $0.50 delivery to a meeting point, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
+<meta name="claude:search" content="An ordering page for a small home cafe called Cafe 59. It shows opening hours. Customers can switch between English, Chinese, Japanese, Korean and Tamil, order now or pre-order a time, pick hot espresso drinks, or a hand-brewed filter coffee from three single-origin beans, adjust quantities, choose self collection or a $0.50 delivery to a meeting point, add an optional tip, then get an order number, a total and a PayNow QR to pay; the order can only be sent after the customer adds a payment screenshot. Includes a short story about two young baristas running the cafe for pocket money, and where their beans and machine come from. A photo of the baristas with their espresso machine sits in the header. Looks like a hand-lettered cafe menu with drawn cups on a dark coffee-brown ground with a poppy-red accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -66,7 +66,11 @@ input,textarea,select{width:100%;font:16px Nunito,sans-serif;padding:10px 12px;b
 .insta h2{margin-bottom:4px}
 .insta p{margin:0}
 .insta a{flex:none}
-.soon{border-style:dashed}
+.price{margin:0;font:800 22px Nunito,sans-serif}
+.beanpick{display:grid;gap:8px}
+.beanpick button{font:inherit;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;min-height:44px;padding:8px 12px;cursor:pointer;font-weight:600}
+.beanpick span{flex:1 1 auto;min-width:0}.beanpick b{flex:none}
+.beanpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .badge{margin:auto 0 0;text-align:center;font:400 28px "Gochi Hand",cursive;color:var(--red);border:2px dashed var(--red);border-radius:12px;padding:4px}
 #logo{cursor:pointer}
 .sfig{position:relative;margin-top:12px;border-radius:14px;overflow:hidden}
@@ -123,7 +127,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <svg viewBox="0 0 84 84" aria-hidden="true" id="logo"><circle cx="42" cy="42" r="40" fill="#e0442b"/><path d="M22 36h34l-4 26a6 6 0 0 1-6 5H32a6 6 0 0 1-6-5z" fill="#f3e3cf"/><path d="M56 40h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#f3e3cf" stroke-width="4"/><path d="M33 20c-3 4 3 6 0 10M42 18c-3 4 3 6 0 10M51 20c-3 4 3 6 0 10" fill="none" stroke="#f3e3cf" stroke-width="3" stroke-linecap="round"/><text x="39" y="56" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="18" fill="#3b2418">59</text></svg>
     <div>
       <h1>Cafe <b>59</b></h1>
-      <p data-i18n="tag">Normanton home cafe · hot or iced, made fresh to order</p>
+      <p data-i18n="tag">Normanton home cafe · hot drinks, made fresh to order</p>
       <p class="hours"><span data-i18n="hours">Open 8:30am to 12pm</span> · <b id="status"></b></p>
     </div>
     <img class="hero" id="hero" src="team.jpg" alt="The two Cafe 59 baristas in their home coffee corner">
@@ -167,7 +171,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <label for="when" data-i18n="lWhen">When do you want it?</label>
         <select id="when"></select>
         <label for="note" data-i18n="lNote">Note (optional)</label>
-        <textarea id="note" rows="2" placeholder="Less sweet, extra ice…" data-i18n-ph="phNote"></textarea>
+        <textarea id="note" rows="2" placeholder="Less sweet, extra hot…" data-i18n-ph="phNote"></textarea>
         <p class="warn" data-i18n="warn1"><b>Just so you know:</b> we start making your drinks once we've received your payment screenshot and can see the payment come in. Thanks for understanding!</p>
         <p class="err" id="err" role="alert"></p>
         <button class="add go" id="go" data-i18n="go" type="submit" disabled>Place order &amp; pay</button>
@@ -181,7 +185,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <h2 data-i18n="story">Our story</h2>
     <div class="cols">
       <p data-i18n="story1">Cafe 59 is a little home cafe run by two young baristas. We wanted to earn our own pocket money, so instead of just asking for it, we started a side hustle doing something we love: making coffee.</p>
-      <p data-i18n="story2">We planned everything ourselves, from the menu and prices to the recipes. Every drink starts with 18 grams of freshly ground beans pulled as an espresso, then we add hot water, milk or chocolate. Every order you place (and every tip!) helps us keep the cafe going. Thank you for supporting us!</p>
+      <p data-i18n="story2">We planned everything ourselves, from the menu and prices to the recipes. Our espresso drinks start with 18 grams of freshly ground beans, then we add hot water or milk, and our filter coffees are ground fresh for every cup and brewed by hand. Every order you place (and every tip!) helps us keep the cafe going. Thank you for supporting us!</p>
     </div>
     <div class="beans">
       <h3 data-i18n="beansH">Our beans and machine</h3>
@@ -204,7 +208,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer class="band">
   <div class="wrap">
     <span data-i18n="foot1">Cafe 59 · run by two young baristas at home</span>
-    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.16 (13 Dec 2026)</span>
+    <span><span data-i18n="foot2">We accept PayNow</span> · Version 1.17 (20 Dec 2026)</span>
   </div>
 </footer>
 
@@ -279,7 +283,7 @@ const WHATSAPP = "6589721678";    // cafe phone with country code, digits only, 
 
 const L10N = {
 zh:{
- tag:"Normanton 家庭咖啡馆 · 热饮或冰饮，现点现做",
+ tag:"Normanton 家庭咖啡馆 · 热饮，现点现做",
  hours:"营业时间 早上8:30至中午12点",
  pick:"选择你的饮品", yourOrder:"你的订单",
  hoursNote:"下单前请查看营业时间：<b>早上8:30至中午12点</b>。营业时间以外下单？请在下方选择预订时间。",
@@ -289,12 +293,12 @@ zh:{
  pickBox:"取餐地点：<b>59座，B1大厅外，长椅旁</b>。我们会在你选择的时间等候5分钟。如果你还没到，我们会把咖啡放在长椅上，并写上你的名字。",
  addrNote:"送餐费 <b>$0.50</b>。我们会在你下单后大约 <b>15分钟</b>，或在你预订的时间，把饮品送到59座B1大厅外的长椅旁。",
  lMeet:"见面地点", lTip:"给咖啡师小费？（可选）", noTip:"不用了",
- lWhen:"你想什么时候拿到？", lNote:"备注（可选）", phNote:"少甜、多冰……",
+ lWhen:"你想什么时候拿到？", lNote:"备注（可选）", phNote:"少甜、烫一点……",
  warn1:"<b>温馨提示：</b>我们收到你的付款截图并确认款项到账后，才会开始制作饮品。谢谢理解！",
  go:"下单并付款",
  story:"我们的故事",
  story1:"Cafe 59 是由两位小咖啡师经营的家庭咖啡馆。我们想自己赚零用钱，所以没有伸手要，而是做起了自己喜欢的副业：做咖啡。",
- story2:"从菜单、价格到配方，一切都是我们自己规划的。每杯饮品都从18克现磨咖啡豆萃取的浓缩咖啡开始，再加入热水、牛奶或巧克力。你的每一笔订单（和每一份小费！）都在帮助我们继续经营下去。谢谢你的支持！",
+ story2:"从菜单、价格到配方，一切都是我们自己规划的。我们的浓缩咖啡饮品都用18克现磨咖啡豆萃取，再加入热水或牛奶；手冲咖啡则每杯现磨、手工冲泡。你的每一笔订单（和每一份小费！）都在帮助我们继续经营下去。谢谢你的支持！",
  beansH:"我们的咖啡豆和咖啡机",
  beansP:"我们的咖啡机和咖啡豆来自 <b>ASK Coffee Roastery</b>。喜欢这个味道，想买一些回家？请联系 CY：<b>+65 9768 5448</b>。",
  beansBtn:"WhatsApp 联系 CY",
@@ -313,7 +317,7 @@ zh:{
  sendBtn:"发送订单", copy:"复制订单", newOrder:"新订单",
  sH:"你发现了秘密！", slacker:"偷懒王", sCap:"我们的偷懒王，正在进行非常重要的手机休息。", alsoHim:"也是他", sLink:"秘密链接", close:"关闭",
  hot:"热", iced:"冰", add:(t,n)=>`加入${t}${n}`, empty:"还没有饮品。点一下饮品就能加入。", less:"减一杯", more:"加一杯",
- soon:"即将推出", filterName:"手冲咖啡", filterDesc:"每一杯都专门现磨咖啡豆，再慢慢手工冲泡。",
+ pickBean:"选择咖啡豆", addFilter:"加入手冲咖啡", soon:"即将推出", filterName:"手冲咖啡", filterDesc:"选择你的咖啡豆：每一杯都专门现磨，再慢慢手工冲泡。",
  asap:"尽快（大约15分钟）", pre:(w,t)=>`预订：${w} ${t}`, today:"今天", tomorrow:"明天", ready:t=>`尽快，大约 ${t} 好`,
  errName:"请告诉我们你的名字。", errSpot:"请选择见面地点。",
  payH:"付款确认订单", thanks:"谢谢你！", shotAdd:"上传付款截图", shotAdded:"已上传截图 · 点击更换",
@@ -323,7 +327,7 @@ zh:{
  americano:["美式咖啡","浓缩咖啡加水，顺滑浓郁"], latte:["拿铁","浓缩咖啡加上大量香滑牛奶"], mocha:["摩卡","巧克力酱、浓缩咖啡和蒸奶"]
 },
 ja:{
- tag:"Normanton のおうちカフェ · ホットもアイスも、注文を受けてから作ります",
+ tag:"Normanton のおうちカフェ · ホットドリンクを、注文を受けてから作ります",
  hours:"営業時間 午前8:30〜正午12時",
  pick:"ドリンクを選ぶ", yourOrder:"ご注文",
  hoursNote:"ご注文の前に営業時間をご確認ください：<b>午前8:30〜正午12時</b>。営業時間外のご注文は、下で予約時間を選んでください。",
@@ -333,12 +337,12 @@ ja:{
  pickBox:"受け取り場所：<b>59棟、B1ロビーの外、ベンチのそば</b>。お選びの時間に5分間お待ちします。まだいらっしゃらない場合は、お名前を書いてベンチに置いておきます。",
  addrNote:"配達料は <b>$0.50</b> です。ご注文から約 <b>15分後</b>、または予約した時間に、59棟B1ロビーの外のベンチまでお届けします。",
  lMeet:"待ち合わせ場所", lTip:"バリスタにチップを？（任意）", noTip:"なし",
- lWhen:"いつ受け取りますか？", lNote:"メモ（任意）", phNote:"甘さ控えめ、氷多め…",
+ lWhen:"いつ受け取りますか？", lNote:"メモ（任意）", phNote:"甘さ控えめ、熱めで…",
  warn1:"<b>お知らせ：</b>お支払いのスクリーンショットを受け取り、入金を確認してからドリンクを作り始めます。ご理解ありがとうございます！",
  go:"注文してお支払い",
  story:"私たちのストーリー",
  story1:"Cafe 59 は、2人の若いバリスタが営む小さなおうちカフェです。お小遣いを自分で稼ぎたくて、ただお願いするのではなく、大好きなコーヒー作りで副業を始めました。",
- story2:"メニューも値段もレシピも、全部自分たちで考えました。どのドリンクも挽きたての豆18グラムで淹れるエスプレッソから始まり、お湯、ミルク、チョコレートを加えます。ご注文（とチップ！）のひとつひとつが、カフェを続ける力になります。応援ありがとうございます！",
+ story2:"メニューも値段もレシピも、全部自分たちで考えました。エスプレッソドリンクは挽きたての豆18グラムで淹れ、お湯かミルクを加えます。フィルターコーヒーは一杯ごとに豆を挽いて、手で淹れます。ご注文（とチップ！）のひとつひとつが、カフェを続ける力になります。応援ありがとうございます！",
  beansH:"コーヒー豆とマシン",
  beansP:"コーヒーマシンとコーヒー豆は <b>ASK Coffee Roastery</b> のものです。この味が気に入って、おうち用に欲しい方は CY までご連絡ください：<b>+65 9768 5448</b>。",
  beansBtn:"WhatsApp で CY に連絡",
@@ -357,7 +361,7 @@ ja:{
  sendBtn:"注文を送る", copy:"注文をコピー", newOrder:"新しい注文",
  sH:"秘密を見つけたね！", slacker:"サボり屋", sCap:"うちのサボり屋、とっても大事なスマホ休憩中。", alsoHim:"これも彼", sLink:"秘密のリンク", close:"閉じる",
  hot:"ホット", iced:"アイス", add:(t,n)=>`${t}${n}を追加`, empty:"まだ何もありません。ドリンクをタップして追加してください。", less:"1つ減らす", more:"1つ増やす",
- soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"一杯ごとに豆を挽いて、手でゆっくり淹れます。",
+ pickBean:"豆を選ぶ", addFilter:"フィルターコーヒーを追加", soon:"近日登場", filterName:"フィルターコーヒー", filterDesc:"豆を選んでください：一杯ごとに挽いて、手でゆっくり淹れます。",
  asap:"できるだけ早く（約15分）", pre:(w,t)=>`予約：${w} ${t}`, today:"今日", tomorrow:"明日", ready:t=>`できるだけ早く、${t}ごろ完成`,
  errName:"お名前を入力してください。", errSpot:"待ち合わせ場所を選んでください。",
  payH:"お支払いで注文確定", thanks:"ありがとうございます！", shotAdd:"スクリーンショットを追加", shotAdded:"追加しました · タップで変更",
@@ -367,7 +371,7 @@ ja:{
  americano:["アメリカーノ","エスプレッソをお湯で割った、なめらかで力強い一杯"], latte:["ラテ","エスプレッソにクリーミーなミルクをたっぷり"], mocha:["モカ","チョコレートソース、エスプレッソ、スチームミルク"]
 },
 ko:{
- tag:"Normanton 홈카페 · 따뜻하게 또는 아이스로, 주문 즉시 만들어요",
+ tag:"Normanton 홈카페 · 따뜻한 음료를 주문 즉시 만들어요",
  hours:"영업시간 오전 8:30 ~ 낮 12시",
  pick:"음료를 골라 주세요", yourOrder:"주문 내역",
  hoursNote:"주문 전에 영업시간을 확인해 주세요: <b>오전 8:30 ~ 낮 12시</b>. 영업시간 외에 주문하시나요? 아래에서 예약 시간을 골라 주세요.",
@@ -377,12 +381,12 @@ ko:{
  pickBox:"픽업 장소: <b>59동, B1 로비 밖, 벤치 옆</b>. 고르신 시간에 5분 동안 기다려요. 아직 안 오셨으면 이름을 써서 벤치 위에 커피를 놓아 둘게요.",
  addrNote:"배달비는 <b>$0.50</b>이에요. 주문 후 약 <b>15분</b> 뒤, 또는 예약하신 시간에 59동 B1 로비 밖 벤치 옆으로 가져다드려요.",
  lMeet:"만나는 장소", lTip:"바리스타에게 팁을 주시겠어요? (선택)", noTip:"팁 없음",
- lWhen:"언제 받으시겠어요?", lNote:"메모 (선택)", phNote:"덜 달게, 얼음 많이…",
+ lWhen:"언제 받으시겠어요?", lNote:"메모 (선택)", phNote:"덜 달게, 더 뜨겁게…",
  warn1:"<b>참고해 주세요:</b> 결제 스크린샷을 받고 입금을 확인한 뒤에 음료를 만들기 시작해요. 양해해 주셔서 감사해요!",
  go:"주문하고 결제하기",
  story:"우리 이야기",
  story1:"Cafe 59는 어린 바리스타 두 명이 운영하는 작은 홈카페예요. 용돈을 직접 벌고 싶어서, 그냥 달라고 하는 대신 좋아하는 일인 커피 만들기로 부업을 시작했어요.",
- story2:"메뉴, 가격, 레시피까지 모두 직접 계획했어요. 모든 음료는 갓 간 원두 18그램으로 뽑은 에스프레소로 시작해서, 뜨거운 물이나 우유, 초콜릿을 더해요. 주문 하나하나(그리고 팁 하나하나!)가 카페를 계속 운영하는 데 큰 힘이 돼요. 응원해 주셔서 감사해요!",
+ story2:"메뉴, 가격, 레시피까지 모두 직접 계획했어요. 에스프레소 음료는 갓 간 원두 18그램으로 뽑아 뜨거운 물이나 우유를 더하고, 필터 커피는 한 잔마다 원두를 갈아 손으로 내려요. 주문 하나하나(그리고 팁 하나하나!)가 카페를 계속 운영하는 데 큰 힘이 돼요. 응원해 주셔서 감사해요!",
  beansH:"우리 원두와 머신",
  beansP:"커피 머신과 원두는 <b>ASK Coffee Roastery</b> 제품이에요. 맛이 마음에 들어서 집에서도 드시고 싶다면 CY에게 연락해 주세요: <b>+65 9768 5448</b>.",
  beansBtn:"WhatsApp으로 CY에게 연락",
@@ -401,7 +405,7 @@ ko:{
  sendBtn:"주문 보내기", copy:"주문 복사", newOrder:"새 주문",
  sH:"비밀을 찾았어요!", slacker:"게으름뱅이", sCap:"우리 게으름뱅이, 아주 중요한 폰 휴식 중이에요.", alsoHim:"이것도 그 사람", sLink:"비밀 링크", close:"닫기",
  hot:"따뜻한", iced:"아이스", add:(t,n)=>`${t} ${n} 추가`, empty:"아직 아무것도 없어요. 음료를 눌러서 추가하세요.", less:"하나 빼기", more:"하나 더",
- soon:"곧 출시", filterName:"필터 커피", filterDesc:"한 잔마다 원두를 따로 갈아서, 손으로 천천히 내려요.",
+ pickBean:"원두 선택", addFilter:"필터 커피 추가", soon:"곧 출시", filterName:"필터 커피", filterDesc:"원두를 고르면 한 잔마다 따로 갈아서 손으로 천천히 내려요.",
  asap:"최대한 빨리 (약 15분)", pre:(w,t)=>`예약: ${w} ${t}`, today:"오늘", tomorrow:"내일", ready:t=>`최대한 빨리, ${t}쯤 준비 완료`,
  errName:"이름을 알려 주세요.", errSpot:"만나는 장소를 골라 주세요.",
  payH:"결제하고 주문 확정", thanks:"감사합니다!", shotAdd:"결제 스크린샷 추가", shotAdded:"추가 완료 · 눌러서 변경",
@@ -411,7 +415,7 @@ ko:{
  americano:["아메리카노","에스프레소에 물을 더한 부드럽고 진한 커피"], latte:["라떼","에스프레소에 부드러운 우유를 듬뿍"], mocha:["모카","초콜릿 소스, 에스프레소, 스팀 우유"]
 },
 ta:{
- tag:"Normanton வீட்டு கஃபே · சூடாகவோ ஐஸாகவோ, ஆர்டர் செய்தவுடன் புதிதாகத் தயாரிக்கிறோம்",
+ tag:"Normanton வீட்டு கஃபே · சூடான பானங்கள், ஆர்டர் செய்தவுடன் புதிதாகத் தயாரிக்கிறோம்",
  hours:"திறந்திருக்கும் நேரம் காலை 8:30 முதல் மதியம் 12 வரை",
  pick:"உங்கள் பானத்தைத் தேர்ந்தெடுங்கள்", yourOrder:"உங்கள் ஆர்டர்",
  hoursNote:"ஆர்டர் செய்வதற்கு முன் எங்கள் நேரத்தைப் பாருங்கள்: <b>காலை 8:30 முதல் மதியம் 12 வரை</b>. இந்த நேரத்திற்கு வெளியே ஆர்டர் செய்கிறீர்களா? கீழே முன்பதிவு நேரத்தைத் தேர்ந்தெடுங்கள்.",
@@ -421,12 +425,12 @@ ta:{
  pickBox:"வாங்கும் இடம்: <b>பிளாக் 59, B1 லாபிக்கு வெளியே, பெஞ்சின் அருகில்</b>. நீங்கள் தேர்ந்தெடுத்த நேரத்தில் 5 நிமிடம் காத்திருப்போம். நீங்கள் வராவிட்டால், உங்கள் பெயரை எழுதி காபியை பெஞ்சில் வைத்துவிடுவோம்.",
  addrNote:"டெலிவரி கட்டணம் <b>$0.50</b>. நீங்கள் ஆர்டர் செய்த சுமார் <b>15 நிமிடங்களில்</b>, அல்லது முன்பதிவு செய்த நேரத்தில், பிளாக் 59 B1 லாபிக்கு வெளியே உள்ள பெஞ்சுக்குக் கொண்டு வருவோம்.",
  lMeet:"சந்திக்கும் இடம்", lTip:"பாரிஸ்டாக்களுக்கு டிப்ஸ்? (விருப்பம்)", noTip:"வேண்டாம்",
- lWhen:"எப்போது வேண்டும்?", lNote:"குறிப்பு (விருப்பம்)", phNote:"குறைவான இனிப்பு, கூடுதல் ஐஸ்…",
+ lWhen:"எப்போது வேண்டும்?", lNote:"குறிப்பு (விருப்பம்)", phNote:"குறைவான இனிப்பு, கூடுதல் சூடு…",
  warn1:"<b>தெரிந்துகொள்ளுங்கள்:</b> உங்கள் கட்டண ஸ்கிரீன்ஷாட் கிடைத்து, பணம் வந்ததைப் பார்த்த பிறகுதான் பானங்களைத் தயாரிக்கத் தொடங்குவோம். புரிந்துகொண்டதற்கு நன்றி!",
  go:"ஆர்டர் செய்து பணம் செலுத்துங்கள்",
  story:"எங்கள் கதை",
  story1:"Cafe 59 என்பது இரண்டு இளம் பாரிஸ்டாக்கள் நடத்தும் ஒரு சிறிய வீட்டு கஃபே. எங்கள் சொந்தப் பாக்கெட் மணியை நாங்களே சம்பாதிக்க விரும்பினோம். அதனால் கேட்பதற்குப் பதிலாக, நாங்கள் விரும்பும் காபி தயாரிப்பை ஒரு பக்கத் தொழிலாகத் தொடங்கினோம்.",
- story2:"மெனு, விலை, செய்முறை எல்லாவற்றையும் நாங்களே திட்டமிட்டோம். ஒவ்வொரு பானமும் புதிதாக அரைத்த 18 கிராம் காபிக் கொட்டையில் எடுக்கும் எஸ்பிரெசோவுடன் தொடங்குகிறது. பிறகு சுடுநீர், பால் அல்லது சாக்லேட் சேர்க்கிறோம். நீங்கள் செய்யும் ஒவ்வொரு ஆர்டரும் (ஒவ்வொரு டிப்ஸும்!) கஃபேயைத் தொடர்ந்து நடத்த உதவுகிறது. உங்கள் ஆதரவுக்கு நன்றி!",
+ story2:"மெனு, விலை, செய்முறை எல்லாவற்றையும் நாங்களே திட்டமிட்டோம். எங்கள் எஸ்பிரெசோ பானங்கள் புதிதாக அரைத்த 18 கிராம் காபிக் கொட்டையில் தொடங்குகின்றன, பிறகு சுடுநீர் அல்லது பால் சேர்க்கிறோம். ஃபில்டர் காபிக்கு ஒவ்வொரு கோப்பைக்கும் கொட்டைகளை அரைத்து கையால் தயாரிக்கிறோம். நீங்கள் செய்யும் ஒவ்வொரு ஆர்டரும் (ஒவ்வொரு டிப்ஸும்!) கஃபேயைத் தொடர்ந்து நடத்த உதவுகிறது. உங்கள் ஆதரவுக்கு நன்றி!",
  beansH:"எங்கள் காபிக் கொட்டைகளும் இயந்திரமும்",
  beansP:"எங்கள் காபி இயந்திரமும் காபிக் கொட்டைகளும் <b>ASK Coffee Roastery</b> இலிருந்து வருகின்றன. இந்தச் சுவை பிடித்து வீட்டுக்கு வாங்க விரும்புகிறீர்களா? CY ஐத் தொடர்பு கொள்ளுங்கள்: <b>+65 9768 5448</b>.",
  beansBtn:"WhatsApp இல் CY க்கு மெசேஜ் அனுப்புங்கள்",
@@ -445,7 +449,7 @@ ta:{
  sendBtn:"ஆர்டரை அனுப்பு", copy:"ஆர்டரை நகலெடு", newOrder:"புதிய ஆர்டர்",
  sH:"நீங்கள் ரகசியத்தைக் கண்டுபிடித்தீர்கள்!", slacker:"சோம்பேறி", sCap:"எங்கள் சோம்பேறி, மிக முக்கியமான போன் இடைவேளையில்.", alsoHim:"இதுவும் அவன்தான்", sLink:"ரகசிய இணைப்பு", close:"மூடு",
  hot:"சூடான", iced:"ஐஸ்", add:(t,n)=>`${t} ${n} சேர்`, empty:"இன்னும் எதுவும் இல்லை. சேர்க்க ஒரு பானத்தைத் தட்டுங்கள்.", less:"ஒன்று குறை", more:"ஒன்று கூட்டு",
- soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"ஒவ்வொரு கோப்பைக்கும் கொட்டைகளைத் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
+ pickBean:"காபிக் கொட்டையைத் தேர்ந்தெடுங்கள்", addFilter:"ஃபில்டர் காபி சேர்", soon:"விரைவில் வருகிறது", filterName:"ஃபில்டர் காபி", filterDesc:"உங்கள் கொட்டையைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு கோப்பைக்கும் தனியாக அரைத்து, கையால் மெதுவாகத் தயாரிக்கிறோம்.",
  asap:"கூடிய விரைவில் (சுமார் 15 நிமிடம்)", pre:(w,t)=>`முன்பதிவு: ${w} ${t}`, today:"இன்று", tomorrow:"நாளை", ready:t=>`கூடிய விரைவில், சுமார் ${t} க்குத் தயார்`,
  errName:"உங்கள் பெயரைச் சொல்லுங்கள்.", errSpot:"சந்திக்கும் இடத்தைத் தேர்ந்தெடுங்கள்.",
  payH:"உறுதிசெய்ய பணம் செலுத்துங்கள்", thanks:"நன்றி!", shotAdd:"கட்டண ஸ்கிரீன்ஷாட்டைச் சேர்", shotAdded:"சேர்க்கப்பட்டது · மாற்ற தட்டுங்கள்",
@@ -456,7 +460,7 @@ ta:{
 },
 en:{
  hot:"Hot", iced:"Iced", add:(t,n)=>`Add ${t.toLowerCase()} ${n.toLowerCase()}`, empty:"Nothing yet. Tap a drink to add it.", less:"One less", more:"One more",
- soon:"Coming soon", filterName:"Filter coffee", filterDesc:"We grind the beans specially for every cup, then brew it slowly by hand.",
+ pickBean:"Choose your beans", addFilter:"Add filter coffee", soon:"Coming soon", filterName:"Filter coffee", filterDesc:"Pick your beans: we grind them specially for every cup, then brew it slowly by hand.",
  asap:"As soon as possible (about 15 min)", pre:(w,t)=>`Pre-order: ${w} ${t}`, today:"Today", tomorrow:"Tomorrow", ready:t=>`As soon as possible, ready about ${t}`,
  errName:"Please tell us your name.", errSpot:"Please pick where we should meet you.",
  payH:"Pay to confirm", thanks:"Thank you!", shotAdd:"Add payment screenshot", shotAdded:"Screenshot added · tap to change",
@@ -491,11 +495,16 @@ function applyLang(){
 }
 
 const DRINKS = [
-  {id:"americano", name:"Americano", desc:"Espresso and water, smooth and strong", hot:5, iced:5.5, color:"#2a170e"},
-  {id:"latte", name:"Latte", desc:"Espresso with lots of creamy milk", hot:6, iced:6.5, color:"#b98a5e"},
-  {id:"mocha", name:"Mocha", desc:"Chocolate sauce, espresso and steamed milk", hot:7, iced:7.5, color:"#6b3e23"}
+  {id:"americano", name:"Americano", desc:"Espresso and water, smooth and strong", hot:5, color:"#2a170e"},
+  {id:"latte", name:"Latte", desc:"Espresso with lots of creamy milk", hot:6, color:"#b98a5e"}
 ];
-const choice = {americano:"Hot", latte:"Hot", mocha:"Hot"};
+const choice = {americano:"Hot", latte:"Hot"};
+const BEANS = [
+  {id:"s4", name:"S4 Yunnan Natural", price:7},
+  {id:"s20", name:"S20 El Salvador Washed", price:8},
+  {id:"s19", name:"S19 Ethiopia Yirgacheffe Geisha Natural", price:9}
+];
+let bean = "s4";
 let cart = [];
 let how = "Self collect";
 const $ = id => document.getElementById(id);
@@ -540,23 +549,23 @@ const cup = (c, iced) => `<svg viewBox="0 0 72 72" aria-hidden="true">
 function drawMenu(){
   $("menu").innerHTML = DRINKS.map(d => `
   <div class="drink">
-    <div class="top">${cup(d.color, choice[d.id]==="Iced")}<div><h3>${dName(d)}</h3><small>${dDesc(d)}</small></div></div>
-    <div class="temp" role="group" aria-label="${d.name} hot or iced">
-      <button type="button" data-d="${d.id}" data-t="Hot" aria-pressed="${choice[d.id]==="Hot"}">${tr("hot")}<span>${money(d.hot)}</span></button>
-      <button type="button" data-d="${d.id}" data-t="Iced" aria-pressed="${choice[d.id]==="Iced"}">${tr("iced")}<span>${money(d.iced)}</span></button>
-    </div>
+    <div class="top">${cup(d.color, false)}<div><h3>${dName(d)}</h3><small>${dDesc(d)}</small></div></div>
+    <p class="price">${money(d.hot)}</p>
     <button type="button" class="add" data-add="${d.id}">${tr("add", tTemp(choice[d.id]), dName(d))}</button>
   </div>`).join("") + `
-  <div class="drink soon">
+  <div class="drink">
     <div class="top">${cup("#4a2a1a", false)}<div><h3>${tr("filterName")}</h3><small>${tr("filterDesc")}</small></div></div>
-    <p class="badge">${tr("soon")}</p>
+    <div class="beanpick" role="group" aria-label="${tr("pickBean")}">
+      ${BEANS.map(x => `<button type="button" data-bean="${x.id}" aria-pressed="${x.id===bean}"><span>${x.name}</span><b>${money(x.price)}</b></button>`).join("")}
+    </div>
+    <button type="button" class="add" data-addf="1">${tr("addFilter")}</button>
   </div>`;
 }
 
 function drawCart(){
   if(!cart.length){ $("lines").innerHTML = `<p class="empty">${tr("empty")}</p>`; }
   else $("lines").innerHTML = cart.map((l,i) => `
-    <div class="line"><span class="n">${lang==="en" ? l.temp+" "+l.name : tTemp(l.temp)+(lang==="zh"||lang==="ja" ? "" : " ")+dName(DRINKS.find(x=>x.id===l.id))}</span><span class="p">${money(l.price*l.qty)}</span>
+    <div class="line"><span class="n">${lang==="en" ? l.temp+" "+l.name : (l.bean ? tr("filterName")+" · "+BEANS.find(x=>x.id===l.bean).name : tTemp(l.temp)+(lang==="zh"||lang==="ja" ? "" : " ")+dName(DRINKS.find(x=>x.id===l.id)))}</span><span class="p">${money(l.price*l.qty)}</span>
       <div class="qty"><button type="button" data-q="${i}" data-s="-1" aria-label="${tr("less")}">−</button><b>${l.qty}</b><button type="button" data-q="${i}" data-s="1" aria-label="${tr("more")}">+</button><span style="color:var(--soft)">× ${money(l.price)}</span></div>
     </div>`).join("");
   const fee = cart.length && how==="Deliver";
@@ -588,6 +597,13 @@ $("spots").addEventListener("click", e => {
 $("menu").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   if(b.dataset.t){ choice[b.dataset.d] = b.dataset.t; drawMenu(); return; }
+  if(b.dataset.bean){ bean = b.dataset.bean; drawMenu(); return; }
+  if(b.dataset.addf){
+    const x = BEANS.find(y => y.id===bean), id = "filter-"+x.id;
+    const ex = cart.find(l => l.id===id);
+    if(ex) ex.qty++; else cart.push({id, bean:x.id, name:"Filter coffee ("+x.name+")", temp:"Hot", price:x.price, qty:1});
+    drawCart(); return;
+  }
   if(b.dataset.add){
     const d = DRINKS.find(x => x.id===b.dataset.add), t = choice[d.id];
     const ex = cart.find(l => l.id===d.id && l.temp===t);
