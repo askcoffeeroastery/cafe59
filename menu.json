@@ -4,7 +4,7 @@
   "slotMinutes": 15,
   "hours": {
     "mon": {
-      "open": true,
+      "open": false,
       "from": "07:30",
       "to": "12:00"
     },
