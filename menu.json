@@ -4,14 +4,14 @@
   "slotMinutes": 15,
   "hours": {
     "mon": {
-      "open": false,
-      "from": "07:30",
-      "to": "12:00"
+      "open": true,
+      "from": "15:00",
+      "to": "17:00"
     },
     "tue": {
       "open": true,
-      "from": "07:30",
-      "to": "12:00"
+      "from": "15:00",
+      "to": "17:00"
     },
     "wed": {
       "open": true,
